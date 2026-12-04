@@ -1,16 +1,14 @@
-import {spawn} from 'child_process';
-import {path7zc} from '7zip-bin-full';
-import crypto from 'crypto';
+import native7z from '../7zip-native.mjs';
 
 import {OptimalThreads} from '@types';
 
+// Archive.concurrency(16);
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
+declare const app: any;
 declare const threads: any;
 declare const fileManager: any;
-declare const asarToAsarUnpacked: any;
 /* eslint-enable @typescript-eslint/no-explicit-any */
-
-const bin7z = asarToAsarUnpacked(path7zc);
 
 interface GetBuffers {
 	index?: number;
@@ -23,11 +21,6 @@ interface GetBuffers {
 
 interface BufferWithIndex {
 	index: number;
-	buffer: Buffer;
-}
-
-interface Delimiter {
-	name: string;
 	buffer: Buffer;
 }
 
@@ -46,57 +39,10 @@ interface Group {
 	optimalThreads: OptimalThreads;
 }
 
-function splitBuffer(buffer: Buffer, delimiter: Buffer)
-{
-	const parts: Buffer[] = [];
-	let start = 0;
-
-	while(true)
-	{
-		const idx = buffer.indexOf(delimiter, start);
-		if(idx === -1) break;
-
-		parts.push(buffer.subarray(start, idx));
-		start = idx + delimiter.length;
-	}
-
-	parts.push(buffer.subarray(start));
-	return parts;
-}
-
-function generateDelimiter(): Delimiter
-{
-	const delimiter = crypto.randomUUID();
-
-	return {
-		name: delimiter,
-		buffer: Buffer.from(delimiter),
-	};
-}
-
-function spawnAsync(command: string, args: string[]): Promise<Buffer>
-{
-	return new Promise(function(resolve, reject) {
-
-		const proc = spawn(command, args);
-		const chunks: Buffer[] = [];
-
-		proc.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
-		proc.on('error', reject);
-		proc.on('close', function(code) {
-
-			if(code !== 0)
-				reject(new Error(`Process exited with code ${code}`));
-			else
-				resolve(Buffer.concat(chunks));
-
-		});
-
-	});
-}
-
 async function _getBuffers({compressed, realPath, items, optimalThreads}: Group): Promise<Buffer[]>
 {
+	const singleDiskConcurrency = optimalThreads.extract === threads.SINGLE ? true : false;
+
 	const numThreads: number = threads.num();
 	const len = items.length;
 
@@ -105,11 +51,14 @@ async function _getBuffers({compressed, realPath, items, optimalThreads}: Group)
 
 	items = items.map((item, index) => ({...item, index}));
 
-	const MAX_FILES = 100;
-	const OPTIMAL_FILES = 50;
+	const ext = app.extname(realPath);
+	const is7z = ext === '7z' || ext === 'cb7';
+
+	const MAX_FILES = 1000000;
+	const OPTIMAL_FILES = is7z || singleDiskConcurrency ? MAX_FILES : 50;
 	const FILE = 1;
 
-	const tasks: GetBuffers[][] = [];
+	let tasks: GetBuffers[][] = [];
 
 	const status: TasksStatus = {
 		tasks: [],
@@ -126,43 +75,51 @@ async function _getBuffers({compressed, realPath, items, optimalThreads}: Group)
 		tasks[task].push(items[i]);
 	}
 
-	const delimiter = generateDelimiter();
+	tasks = fileManager.rebalanceTasks(tasks);
+
 	const promises: Promise<BufferWithIndex[]>[] = [];
 
 	for(const task of tasks)
 	{
-		const higherSize = Math.max(...task.map(file => file.size));
-
 		promises.push(threads.job('7zStreamReader', {useThreads: optimalThreads.extract}, async function(): Promise<BufferWithIndex[]> {
 
-			const files = task.map(function(file) {
-
-				const name = fileManager.removePathPart(file.path, compressed);
-				const originalName = fileManager.originalName(name);
-
-				return {
-					...file,
-					originalName,
-				};
-
+			const {Archive} = await native7z;
+			const archive = await Archive.open(realPath, {
+				password: await fileManager.filePassword.get(compressed),
+				deflateBufferSize: 1024 * 32,
 			});
 
-			const args = ['x', '-so', `-slb${higherSize}`, `-snf${delimiter.name}{name}${delimiter.name}`, '--', realPath, ...files.map(file => file.originalName)];
-			const buffer = await spawnAsync(bin7z, args);
-			const split = splitBuffer(buffer, delimiter.buffer);
-			split.shift(); // First split is empty because of the delimiter at the start
-
-			const names: string[] = split.filter((_, index) => index % 2 === 0).map(name => name.toString());
-			const buffers: Buffer[] = split.filter((_, index) => index % 2 === 1);
-
-			const map = new Map<string, Buffer>();
-
-			for(let i = 0, len = names.length; i < len; i++)
+			try
 			{
-				map.set(names[i], buffers[i]);
-			}
+				const files = task.map((file) => {
+					const name = fileManager.removePathPart(file.path, compressed);
+					const originalName = fileManager.originalName(name).replace(/\\/g, '/');
 
-			return files.map(file => ({index: file.index, buffer: map.get(file.originalName)!})) as BufferWithIndex[];
+					return {...file, originalName};
+				});
+
+				const requests = files.map(file => ({
+					entry: file.originalName,
+					offset: 0,
+					length: file.size,
+				}));
+
+				const extracted = await archive.read(requests);
+
+				return files.map((file, index) => ({
+					index: file.index!,
+					buffer: extracted[index]!,
+				}));
+			}
+			catch (error)
+			{
+				await archive.close();
+				throw error;
+			}
+			finally
+			{
+				await archive.close();
+			}
 
 		}));
 	}
@@ -178,6 +135,7 @@ async function _getBuffers({compressed, realPath, items, optimalThreads}: Group)
 	}
 
 	return items.map(item => map.get(item.index!)!);
+
 }
 
 async function getBuffers(items: GetBuffers[]): Promise<Buffer[]>

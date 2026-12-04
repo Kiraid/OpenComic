@@ -173,6 +173,8 @@
 			"marginHorizontal": "Yatay kenar boşluğu",
 			"marginVertical": "Dikey kenar boşluğu",
 			"differentMarginInHorizontals": "Yataylarda farklı değer",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Çift sayfa",
@@ -340,7 +342,11 @@
 		"general": "Genel",
 		"reading": {
 			"main": "Okuma tercihleri",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maksimum yatay ve dikey kenar boşluğu",
+			"maxPercentageMargin": "",
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
 			"globalZoomSlide": "Global yakınlaştırma (Slayt okuma modu)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Fare tekerleği ile sayfaları çevir (Yalnızca Ctrl tuşu basılıyken yakınlaştırır)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "Yakınlaştırma sırasında fare tekerleği hassasiyeti",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Bir dosya veya klasör açarken tam dizini göster",
 			"showLibraryPath": "Kütüphane, favoriler, etiketler vb.'yi başlık dizininde ek olarak göster",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "Son açılanlarda kaydedilecek öğe sayısı",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Orijinal boyut",
 			"zoomIn": "Yakınlaştır",
 			"zoomOut": "Uzaklaştır",
-			"zoomUp": "Yukarı yakınlaştır",
-			"zoomDown": "Aşağı yakınlaştır",
-			"zoomLeft": "Sola yakınlaştır",
-			"zoomRight": "Sağa yakınlaştır",
+			"zoomUp": "Görünümü yukarı kaydır",
+			"zoomDown": "Görünümü aşağı kaydır",
+			"zoomLeft": "Görünümü sola kaydır",
+			"zoomRight": "Görünümü sağa kaydır",
+			"zoomToTop": "Sayfanın en üstüne kaydır",
+			"zoomToBottom": "Sayfanın en altına kaydır",
 			"toggleFullScreen": "Tam ekran"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Yeniden yükle",
 			"forceReload": "Yeniden yüklemeyi zorla",
 			"toggleDevTools": "DevTools aç/kapat"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Yardım",

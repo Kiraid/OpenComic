@@ -173,6 +173,8 @@
 			"marginHorizontal": "좌우 여백",
 			"marginVertical": "상하 여백",
 			"differentMarginInHorizontals": "가로 이미지 별도 여백",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "좌우 여백 늘리기",
 			"decreaseHorizontalMargin": "좌우 여백 줄이기",
 			"doublePage": "양면 보기",
@@ -340,7 +342,11 @@
 		"general": "일반",
 		"reading": {
 			"main": "읽기 설정",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "좌우·상하 여백 최대값",
+			"maxPercentageMargin": "",
 			"globalZoom": "이미지별 줌이 아닌 전체 줌 사용 (세로 스크롤)",
 			"globalZoomSlide": "이미지별 줌이 아닌 전체 줌 사용 (슬라이드 표시)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "마우스 휠로 페이지 넘기기 (Ctrl 누른 상태에서만 줌)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "줌 상태에서의 마우스 휠 감도",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "파일/폴더 열 때 전체 경로 표시",
 			"showLibraryPath": "헤더에 책장/즐겨찾기/라벨 등 표시",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "최근 연 파일 보관 개수",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "원본 크기",
 			"zoomIn": "확대",
 			"zoomOut": "축소",
-			"zoomUp": "",
-			"zoomDown": "",
-			"zoomLeft": "",
-			"zoomRight": "",
+			"zoomUp": "화면 위로 이동",
+			"zoomDown": "화면 아래로 이동",
+			"zoomLeft": "화면 왼쪽으로 이동",
+			"zoomRight": "화면 오른쪽으로 이동",
+			"zoomToTop": "페이지 맨 위로 이동",
+			"zoomToBottom": "페이지 맨 아래로 이동",
 			"toggleFullScreen": "전체 화면/원래 화면 전환"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "새로고침",
 			"forceReload": "강력 새로고침",
 			"toggleDevTools": "개발자 도구 열기"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "도움말",

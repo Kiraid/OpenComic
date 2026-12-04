@@ -196,6 +196,27 @@ function loadShortcuts()
 	}
 
 	const tabsShortcuts = {
+		tabsNew: {
+			name: language.settings.shortcuts.tabs.new,
+			function: function(){
+				tabs.new();
+				return true;
+			},
+		},
+		tabsClose: {
+			name: language.settings.shortcuts.tabs.close,
+			function: function(){
+				tabs.close();
+				return true;
+			},
+		},
+		tabsReopenClosed: {
+			name: language.settings.shortcuts.tabs.reopenClosed,
+			function: function(){
+				tabs.reopenClosed();
+				return true;
+			},
+		},
 		tabsGoNext: {
 			name: language.settings.shortcuts.tabs.goNext,
 			function: function(){
@@ -282,6 +303,15 @@ function loadShortcuts()
 		},
 	};
 
+	const appShortcuts = {
+		globalCloseApp: {
+			name: language.global.contextMenu.closeApp,
+			function: function() {
+				electronRemote.app.quit();
+			},
+		},
+	};
+	
 	shortcuts = {
 		browse: {
 			actionsOrder: [
@@ -345,6 +375,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 			},
 			shortcuts: {},
 			_shortcuts: {
@@ -354,6 +386,10 @@ function loadShortcuts()
 				'Mouse3': 'goBack',
 				'Mouse4': 'goForwards',
 				// Tabs
+				'Ctrl+T': 'tabsNew',
+				'Ctrl+Shift+T': 'tabsReopenClosed',
+				'Ctrl+W': 'tabsClose',
+				'Ctrl+F4': 'tabsClose',
 				'Ctrl+Tab': 'tabsGoNext',
 				'Ctrl+Shift+Tab': 'tabsGoPrev',
 				'Ctrl+1': 'tabsGoTo1',
@@ -415,6 +451,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 			},
 			shortcuts: {},
 			_shortcuts: {
@@ -423,6 +461,10 @@ function loadShortcuts()
 				'Mouse3': 'goBack',
 				'Mouse4': 'goForwards',
 				// Tabs
+				'Ctrl+T': 'tabsNew',
+				'Ctrl+Shift+T': 'tabsReopenClosed',
+				'Ctrl+W': 'tabsClose',
+				'Ctrl+F4': 'tabsClose',
 				'Ctrl+Tab': 'tabsGoNext',
 				'Ctrl+Shift+Tab': 'tabsGoPrev',
 				'Ctrl+1': 'tabsGoTo1',
@@ -488,6 +530,8 @@ function loadShortcuts()
 				'zoomDown',
 				'zoomLeft',
 				'zoomRight',
+				'zoomToTop',
+				'zoomToBottom',
 				'saveImage',
 				'saveAllImages',
 				'copyImage',
@@ -501,6 +545,9 @@ function loadShortcuts()
 				'gamepadMenu',
 
 				// Tabs
+				'tabsNew',
+				'tabsReopenClosed',
+				'tabsClose',
 				'tabsGoNext',
 				'tabsGoPrev',
 				'tabsGoTo1',
@@ -522,6 +569,9 @@ function loadShortcuts()
 				'goNextPrevChapterWithScroll',
 				'turnPagesWithMouseWheel',
 				'autodetectWebtoon',
+
+				// App
+				'globalCloseApp',
 			],
 			actionsGroups: [
 				{
@@ -601,6 +651,8 @@ function loadShortcuts()
 						'zoomDown',
 						'zoomLeft',
 						'zoomRight',
+						'zoomToTop',
+						'zoomToBottom',
 						'resetZoom',
 						'resetZoomOrPrevZoom',
 					],
@@ -632,6 +684,9 @@ function loadShortcuts()
 				{
 					name: language.settings.shortcuts.tabs.main,
 					items: [
+						'tabsNew',
+						'tabsClose',
+						'tabsReopenClosed',
 						'tabsGoNext',
 						'tabsGoPrev',
 						'tabsGoTo1',
@@ -656,6 +711,12 @@ function loadShortcuts()
 						'goNextPrevChapterWithScroll',
 						'turnPagesWithMouseWheel',
 						'autodetectWebtoon',
+					],
+				},
+				{
+					name: language.appName, // TODO: Change this in future with some like more general
+					items: [
+						'globalCloseApp',
 					],
 				},
 			],
@@ -908,6 +969,20 @@ function loadShortcuts()
 					function: function(event){
 						const delta = Math.abs(event.deltaX);
 						reading.zoomRight(delta || undefined, true);
+						return true;
+					},
+				},
+				zoomToTop: {
+					name: language.menu.view.zoomToTop,
+					function: function(event){
+						reading.zoomUp(99999, true);
+						return true;
+					},
+				},
+				zoomToBottom: {
+					name: language.menu.view.zoomToBottom,
+					function: function(event){
+						reading.zoomDown(99999, true);
 						return true;
 					},
 				},
@@ -1315,6 +1390,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 				// Settings
 				globalZoomSlide: {
 					name: language.settings.reading.globalZoomSlide,
@@ -1469,8 +1546,10 @@ function loadShortcuts()
 				'S': 'zoomDown',
 				'Shift+A': 'zoomRight',
 				'Shift+D': 'zoomLeft',
-				'Shift+W': 'zoomUp',
-				'Shift+S': 'zoomDown',
+				'Shift+W': 'zoomToTop',
+				'Shift+S': 'zoomToBottom',
+				'Ctrl+Shift+W': 'zoomToTop',
+				'Ctrl+Shift+S': 'zoomToBottom',
 				'Z': 'resetZoom',
 				'X': 'resetZoomOrPrevZoom',
 				'Esc': 'goBack',
@@ -1492,6 +1571,10 @@ function loadShortcuts()
 				'Ctrl+RightClick': 'contextMenu',
 				'Alt+1': 'preset-0',
 				// Tabs
+				'Ctrl+T': 'tabsNew',
+				'Ctrl+Shift+T': 'tabsReopenClosed',
+				'Ctrl+W': 'tabsClose',
+				'Ctrl+F4': 'tabsClose',
 				'Ctrl+Tab': 'tabsGoNext',
 				'Ctrl+Shift+Tab': 'tabsGoPrev',
 				'Ctrl+1': 'tabsGoTo1',
@@ -1693,19 +1776,21 @@ async function register(section = 'reading', force = false)
 	shoshoMouse.reset();
 	mouseWheel.reset();
 
-	let readingTabsShortcuts = {};
+	let readingGlobalShortcuts = {};
 
-	// Apply custom tabs shortcuts from the reading section to other sections
+	// Apply custom tabs and app shortcuts (global) from the reading section to other sections
 	if(section !== 'reading')
 	{
 		const readingShortcuts = shortcuts['reading'].shortcuts;
 
-		readingTabsShortcuts = Object.fromEntries(
-			Object.entries(readingShortcuts).filter(([shortcut, value]) => value.startsWith('tabs'))
+		readingGlobalShortcuts = Object.fromEntries(
+			Object.entries(readingShortcuts).filter(([shortcut, value]) => value.startsWith('tabs') || value.startsWith('global'))
 		);
+
+		console.log(readingGlobalShortcuts);
 	}
 
-	const _shortcuts = Object.assign({}, readingTabsShortcuts, shortcuts[section].shortcuts);
+	const _shortcuts = Object.assign({}, readingGlobalShortcuts, shortcuts[section].shortcuts);
 
 	for(let shortcut in _shortcuts)
 	{

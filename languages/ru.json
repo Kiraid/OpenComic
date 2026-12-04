@@ -173,6 +173,8 @@
 			"marginHorizontal": "Горизонтальные поля",
 			"marginVertical": "Вертикальные поля",
 			"differentMarginInHorizontals": "Разные для горизонтальных изображений",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "Увеличить горизонтальные поля",
 			"decreaseHorizontalMargin": "Уменьшить горизонтальные поля",
 			"doublePage": "Двойной разворот",
@@ -340,7 +342,11 @@
 		"general": "Основные",
 		"reading": {
 			"main": "Параметры чтения",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Максимальные горизонтальные и вертикальные поля",
+			"maxPercentageMargin": "",
 			"globalZoom": "Глобальный масштаб вместо постраничного (вертикальное чтение)",
 			"globalZoomSlide": "Глобальный масштаб вместо постраничного (чтение с прокруткой)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Перелистывание колесом мыши (масштабирование — только при нажатой клавише Ctrl)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "Чувствительность колеса мыши при масштабировании",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Показывать полный путь при открытии файла или папки",
 			"showLibraryPath": "Показывать библиотеку, избранное, метки и т.д. в пути заголовка",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "Количество элементов в списке недавно открытых",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Оригинальный размер",
 			"zoomIn": "Увеличить",
 			"zoomOut": "Уменьшить",
-			"zoomUp": "Масштаб вверх",
-			"zoomDown": "Масштаб вниз",
-			"zoomLeft": "Масштаб влево",
-			"zoomRight": "Масштаб вправо",
+			"zoomUp": "Сдвинуть изображение вверх",
+			"zoomDown": "Сдвинуть изображение вниз",
+			"zoomLeft": "Сдвинуть изображение влево",
+			"zoomRight": "Сдвинуть изображение вправо",
+			"zoomToTop": "Перейти к верху страницы",
+			"zoomToBottom": "Перейти к низу страницы",
 			"toggleFullScreen": "Полноэкранный режим"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Перезагрузить",
 			"forceReload": "Принудительная перезагрузка",
 			"toggleDevTools": "Показать/скрыть инструменты разработчика"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Справка",

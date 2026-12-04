@@ -4,7 +4,37 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v2.0.0 (dd-mm-yyyy)
+## v2.0.1 (dd-mm-yyyy)
+
+##### 🚀 New Features
+
+- Added search functionality in the settings page [`244e25f`](https://github.com/ollm/OpenComic/commit/244e25f8c8d7c44037bf343ad19b9424d7efb58e)
+- Added shortcut for new/close/reopen tabs [`831d54e`](https://github.com/ollm/OpenComic/commit/831d54e5f1f90c8d8657e1c50649f27ca011ae2f)
+- Added option to switch to a new tab immediately when opened [`a9f91c3`](https://github.com/ollm/OpenComic/commit/a9f91c37d970bddf671ad059e44901bd69ffba0d)
+- Support region-based navigation in EPUB Guided View [`bd37325`](https://github.com/ollm/OpenComic/commit/bd3732520487b882eede7d95e79bf5dc022f2ca9)
+- Add separated double page gap option [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
+- Add margin limits based on view percentage and option to use percentage-based margins [`5eea430`](https://github.com/ollm/OpenComic/commit/5eea430bc864a81093b76577addf13bafca4de9e)
+- Added option to align to page bounds instead of margins in vertical reading and zoom
+
+##### 🐛 Bug Fixes
+
+- UI layout breaks and overflows with long localized labels [`c6a57cf`](https://github.com/ollm/OpenComic/commit/c6a57cf03eceded7ad9de9425e9fe51905383a5f)
+- Handle unexpected child process exits (Linux only) [`28e0948`](https://github.com/ollm/OpenComic/commit/28e0948da7c25d661b695b4355fb6f258b332268)
+- Compatibility with minimatch 11 [`499ae49`](https://github.com/ollm/OpenComic/commit/499ae49d4a34d6dcc6097043e8a7f65f5caf7510)
+- Menu bar labels wrap onto multiple lines in Chinese, Japanese, and Korean [`600d49a`](https://github.com/ollm/OpenComic/commit/600d49ae2b3728645b75ef92e82012267daedc43)
+- Use custom Sharp build without static GLib on Linux [`e81080d`](https://github.com/ollm/OpenComic/commit/e81080d2f79152e33a9a124696599b88ffef2a0d)
+- Artifacts with v4 preview models [`adfb7a3`](https://github.com/ollm/OpenComic/commit/adfb7a3c475fd0e399692af3b0c54b27eaf1434b)
+- Copy image to clipboard not working on Electron 44 and later [`f997cb5`](https://github.com/ollm/OpenComic/commit/f997cb5a4df366813e2ea75ed7f8d55bfd1bc966)
+- Handle apostrophes in context menu [`e769eba`](https://github.com/ollm/OpenComic/commit/e769eba5b11084ad02b31dbf0d439ef73a65eed6)
+- Panels order in some cases [`6932b12`](https://github.com/ollm/OpenComic/commit/6932b12a6933cfb76e2b3d75e0a4a1a1147cabb0)
+- Double spread pages move instead of resizing when changing different horizontal margins [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
+- Periods in folder names cause TBN filename truncation and poster collisions [`b1ac5a2`](https://github.com/ollm/OpenComic/commit/b1ac5a246c9700afd1705ee22f2471d16570ae21)
+- Folder thumbnail cache ignores reading sort changes [`c837a75`](https://github.com/ollm/OpenComic/commit/c837a75760a39549f15e503658014c68e1f1ae3d)
+- Improve rendering management [`fdeb68b`](https://github.com/ollm/OpenComic/commit/fdeb68b264a6e48aa24528794712655dbad98341)
+- Community themes fail to download on Windows [`7a1d9e9`](https://github.com/ollm/OpenComic/commit/7a1d9e94c91621d2a5e8385a9ab93788d897bf55)
+- Pasting into the search bar from the context menu closes the search [`82d3128`](https://github.com/ollm/OpenComic/commit/82d312889995de6a0a05a22c1c44bba15cfadca0)
+
+## [v2.0.0](https://github.com/ollm/OpenComic/releases/tag/v2.0.0) (14-11-2026)
 
 ##### 🚀 New Features
 
@@ -80,6 +110,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Support searching for NSFW manga on MyAnimeList [`b59fdfe`](https://github.com/ollm/OpenComic/commit/b59fdfe337836584080b5d65cc6e58e3a53fbd1e)
 - Some errors saving progress [`ebe4285`](https://github.com/ollm/OpenComic/commit/ebe4285501b5df151f519c964bdabf66b10e6094)
 - Zoom calculation on window resize [`142574c`](https://github.com/ollm/OpenComic/commit/142574c7fb92fc97903e0ed4e10ac09d65c33fa6)
+- Correctly detect symlinked directories in readDir [`ccbea48`](https://github.com/ollm/OpenComic/commit/ccbea48c8d23a4678de8b652a8869ca82d99781a)
 
 ## [v1.6.5](https://github.com/ollm/OpenComic/releases/tag/v1.6.5) (31-10-2025)
 

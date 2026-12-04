@@ -423,6 +423,27 @@ function goScrollPercent(screenPercent = 50, animation = true)
 	}
 }
 
+function pageVisibilityImage(index)
+{
+	const margin = readingMargin();
+
+	let largerImage = returnLargerImage(index);
+
+	let height = largerImage.height + margin.top;
+	let scrollTop = largerImage.top;
+
+	if(config.readingAlignToPageBounds)
+	{
+		height -= margin.top * 2;
+		scrollTop += margin.top;
+	}
+
+	return {
+		height,
+		scrollTop,
+	};
+}
+
 //Go to a specific comic index
 function goToIndex(index, animation = true, nextPrevious = false, end = false)
 {
@@ -449,8 +470,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 
 	if(((nextPrevious && currentPageStart) || !nextPrevious || end) && (readingViewIs('scroll') && (_config.readingViewAdjustToWidth || _config.readingWebtoon)))
 	{
-		let largerImage = returnLargerImage(eIndex-1);
-		imgHeight = largerImage.height + readingMargin().top;
+		imgHeight = pageVisibilityImage(eIndex-1).height;
 
 		if(imgHeight > contentHeight)
 		{
@@ -478,8 +498,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 	{
 		eIndex = currentIndex;
 
-		let largerImage = returnLargerImage(eIndex-1);
-		imgHeight = largerImage.height + readingMargin().top;
+		imgHeight = pageVisibilityImage(eIndex-1).height;
 
 		if(readingDirection)
 			currentPageVisibility++;
@@ -501,8 +520,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 		{
 			eIndex = index;
 
-			let largerImage = returnLargerImage(eIndex-1);
-			imgHeight = largerImage.height + readingMargin().top;
+			imgHeight = pageVisibilityImage(eIndex-1).height;
 
 			if(imgHeight > contentHeight)
 			{
@@ -541,14 +559,14 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 	}
 	else if(readingViewIs('scroll'))
 	{
-		let largerImage = returnLargerImage(eIndex-1);
-		let scrollTop = largerImage.top;
+		let largerImage = pageVisibilityImage(eIndex-1);
+		let scrollTop = largerImage.scrollTop;
 
 		let scrollSum = 0;
 
 		if((_config.readingViewAdjustToWidth || _config.readingWebtoon) && pageVisibilityIndex !== false)
 		{
-			imgHeight = largerImage.height + readingMargin().top;
+			imgHeight = largerImage.height;
 
 			if(imgHeight > contentHeight)
 			{
@@ -1329,7 +1347,7 @@ function applyScale(animation = true, scale = 1, center = false, zoomOut = false
 		return;
 
 	if(scale !== 1)
-		settings.set('readingPrevZoom', scale);
+		settings.set('readingPrevZoom', {scale: scale, tranX: 0, tranY: 0});
 
 	settings.set('readingStartPrevZoom', scale);
 
@@ -1713,7 +1731,7 @@ function zoomIn(animation = true, center = false, delta = false)
 	if(delta) // From MouseWheel event
 		delta = delta * (config.mouseWheelSensitivityInZoom / 10);
 	else
-		delta = 120;
+		delta = 120 * (config.sensitivityInZoom / 10);
 
 	const multipler = 0.25 * (delta / 120);
 
@@ -1734,7 +1752,7 @@ function zoomOut(animation = true, center = false, delta = false)
 	if(delta) // From MouseWheel event
 		delta = delta * (config.mouseWheelSensitivityInZoom / 10);
 	else
-		delta = 120;
+		delta = 120 * (config.sensitivityInZoom / 10);
 
 	const multipler = 0.25 * (delta / 120);
 
@@ -1815,6 +1833,9 @@ function resetZoom(animation = true, apply = true, center = true, delayed = fals
 {
 	panels.removeAllMasks(true);
 
+	if(currentScale !== 1)
+		settings.set('readingPrevZoom', {scale: currentScale, tranX: scalePrevData.tranX, tranY: scalePrevData.tranY});
+
 	currentScale = 1;
 
 	if(!apply)
@@ -1868,10 +1889,18 @@ function zoomToOriginalSize(animation = true, apply = true, center = true)
 			currentScale = ((image.width / width + image.height / height) / 2) / devicePixelRatio;
 
 			if(apply)
-				applyScale(animation, currentScale, center, (currentScale < 1) ? true : false);
-			else
-				setOriginalSize(currentScale);
+			{
+				const {scale, tranX, tranY} = config.readingPrevZoom;
 
+				applyScale(animation, currentScale, center, (currentScale < 1) ? true : false);
+
+				if(center && scale === currentScale && tranX !== undefined && tranY !== undefined)
+					goToZoom(tranX, tranY, null);
+			}
+			else
+			{
+				setOriginalSize(currentScale);
+			}
 			return;
 		}
 	}
@@ -1881,12 +1910,20 @@ function zoomToPrevZoom(animation = true, apply = true, center = true)
 {
 	panels.removeAllMasks(true);
 
-	currentScale = config.readingPrevZoom;
+	const {scale, tranX, tranY} = config.readingPrevZoom;
+	currentScale = scale;
 
 	if(apply)
+	{
 		applyScale(animation, currentScale, center, (currentScale < 1) ? true : false);
+		
+		if(center && tranX !== undefined && tranY !== undefined)
+			goToZoom(tranX, tranY, null);
+	}
 	else
+	{
 		setOriginalSize(currentScale);
+	}
 }
 
 function resetZoomOrOriginalSize(animation = true, apply = true, center = true)
@@ -1914,12 +1951,8 @@ function resetZoomOrButtonConfig(animation = true, apply = true, center = true)
 
 function startWithPrevZoom(animation = true, apply = true, center = true)
 {
-	console.log('startWithPrevZoom called', config.readingStartPrevZoom, config.readingStartWithPrevZoom, restoringTabState);
-
 	if(!config.readingStartWithPrevZoom || restoringTabState || config.readingStartPrevZoom === 1)
 		return;
-
-	console.log('readingStartPrevZoom:', config.readingStartPrevZoom);
 
 	const scale = config.readingStartPrevZoom;
 
@@ -2127,10 +2160,18 @@ function notCrossZoomLimits(x, y, scale = false, crossZoomLimits = false)
 {
 	scale = scale !== false ? scale : scalePrevData.scale;
 
+	const margin = readingMargin();
+
+	const offsetX = config.readingAlignToPageBounds ? margin.left * scale : 0;
+	const offsetY = config.readingAlignToPageBounds ? margin.top * scale : 0;
+	
 	let indexSize = getIndexImagesSize((readingGlobalZoom() && readingViewIs('scroll')) ? (currentIndex - 1) : currentZoomIndex);
 
 	let maxX = indexSize.width * 0.5 * scale - originalRect.width * 0.5;
 	let minX = indexSize.width * -0.5 * scale - originalRect.width * -0.5;
+
+	maxX -= offsetX;
+	minX += offsetX;
 
 	if(maxX < 0) maxX = 0;
 	if(minX > 0) minX = 0;
@@ -2139,10 +2180,13 @@ function notCrossZoomLimits(x, y, scale = false, crossZoomLimits = false)
 	let minDiff = readingViewIs('scroll') ? (originalRect.top - originalRectReadingBody.top) : 0;
 
 	let maxY = (indexSize.height * 0.5 * scale - originalRect.height * 0.5) - (minDiff < 0 ? minDiff : 0);
-	let minY = (indexSize.height * -0.5 * scale - originalRect.height * -0.5) - (maxDiff > 0 ? maxDiff + readingMargin().top : 0);
+	let minY = (indexSize.height * -0.5 * scale - originalRect.height * -0.5) - (maxDiff > 0 ? maxDiff + margin.top : 0);
 
 	if(crossZoomLimits)
 		return {x: x, y: y, maxX: maxX, maxY: maxY, height: indexSize.height, width: indexSize.width};
+
+	maxY -= offsetY;
+	minY += offsetY;
 
 	if(maxY < 0) maxY = 0;
 	if(minY > 0) minY = 0;
@@ -2166,7 +2210,14 @@ function dragZoom(dx, dy, animation = false)
 	return applyZoom(scalePrevData.tranX2 + dx, scalePrevData.tranY2 + dy, animation);
 }
 
-function applyZoom(x, y, animation, crossZoomLimits = false)
+// Go to zoom position
+function goToZoom(x, y, animation = false, crossZoomLimits = false)
+{
+	applyZoom(x, y, animation, crossZoomLimits);
+	dragZoomEnd(true);
+}
+
+function applyZoom(x, y, animation = false, crossZoomLimits = false)
 {
 	const transition = app.scrollTransition('dragZoom', animation ? _config.readingViewSpeed : 0);
 	const withLimits = notCrossZoomLimits(x, y, crossZoomLimits);
@@ -2187,7 +2238,7 @@ function applyZoom(x, y, animation, crossZoomLimits = false)
 		zoomMoveData.tranY = scalePrevData.tranY;
 
 		dom.this(contentRight).find('.reading-body > div').css({
-			transition: `transform ${transition.speed}s ${transition.function}, z-index 0s`,
+			...(animation !== null ? {transition: `transform ${transition.speed}s ${transition.function}, z-index 0s`} : {}),
 			transform: `translateX(${app.roundDPR(x)}px) translateY(${app.roundDPR(scalePrevData.tranY)}px) scale(${scalePrevData.scale})`,
 			transformOrigin: 'top center',
 		});
@@ -2198,7 +2249,7 @@ function applyZoom(x, y, animation, crossZoomLimits = false)
 		zoomMoveData.tranY = y;
 
 		dom.this(contentRight).find('.image-position'+currentZoomIndex, true).css({
-			transition: `transform ${transition.speed}s ${transition.function}, z-index 0s`,
+			...(animation !== null ? {transition: `transform ${transition.speed}s ${transition.function}, z-index 0s`} : {}),
 			transform: `translateX(${app.roundDPR(x)}px) translateY(${app.roundDPR(y)}px) scale(${scalePrevData.scale})`,
 			transformOrigin: 'center center',
 		});
@@ -2252,8 +2303,6 @@ function stateScrollTop(data)
 	const hasScrollTop = Number.isFinite(scrollTop);
 	const restoreScrollTop = hasScrollTop && readingViewIs('scroll') && !windowChangedSize ? scrollTop : false;
 
-	console.log(data);
-
 	return {
 		restoreScrollTop,
 		hasScrollTop,
@@ -2274,6 +2323,7 @@ async function setTabState(data)
 		{
 			applyScale(false, scaleData.scale, true, (scaleData.scale < 1) ? true : false, false, {restoreScrollTop});
 			applyZoom(scaleData.tranX, scaleData.tranY, false);
+			// dragZoomEnd(true);
 
 			scalePrevData.tranX = scalePrevData.tranX2 = zoomMoveData.tranX;
 
@@ -2284,10 +2334,7 @@ async function setTabState(data)
 		}
 
 		if(restoreScrollTop !== false)
-		{
-			console.log('restoreScrollTop', restoreScrollTop);
 			template._contentRight().firstElementChild.scrollTop = restoreScrollTop;
-		}
 	}
 
 	restoringTabState = false;
@@ -2357,8 +2404,6 @@ function scrollWithMouse()
 			offset = pageY - (height - zone);
 
 		offset = offset / zone * 15;
-
-		console.log(offset);
 
 		if(offset != 0 && pageY > scrollWithMouseStatus.headerHeight && pageX > zoneWidth && pageX < width - zoneWidth && isMouseenter.document)
 		{
@@ -2999,9 +3044,14 @@ function changePagesView(mode, value, save)
 	else if(mode == 6) // Set the reading to double page
 	{
 		if(value)
-			$('.reading-double-page-shadow, .reading-do-not-apply-to-horizontals, .reading-blank-page, .reading-align-with-next-horizontal').removeClass('disable-pointer');
+			$('.reading-double-page-shadow, .reading-do-not-apply-to-horizontals, .reading-blank-page, .reading-align-with-next-horizontal, .reading-double-page-gap-switch').removeClass('disable-pointer');
 		else
-			$('.reading-double-page-shadow, .reading-do-not-apply-to-horizontals, .reading-blank-page, .reading-align-with-next-horizontal').addClass('disable-pointer');
+			$('.reading-double-page-shadow, .reading-do-not-apply-to-horizontals, .reading-blank-page, .reading-align-with-next-horizontal, .reading-double-page-gap-switch').addClass('disable-pointer');
+
+		if(value && _config.readingDoublePageGapActive)
+			template.globalElement('.reading-double-page-gap').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-double-page-gap').addClass('disable-pointer');
 
 		updateReadingPagesConfig('readingDoublePage', value);
 		reading.reloadAnimated(false, imageIndex);
@@ -3186,6 +3236,29 @@ function changePagesView(mode, value, save)
 			dom.queryAll('.reading-extract-document-images .switch').removeClass('a');
 
 		reading.reloadAnimated(true, imageIndex);
+	}
+	else if(mode == 24) // Set double page gap active
+	{
+		updateReadingPagesConfig('readingDoublePageGapActive', value);
+
+		if(value && doublePage.active())
+			template.globalElement('.reading-double-page-gap').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-double-page-gap').addClass('disable-pointer');
+
+		updateView();
+		render.resized(doublePage.active());
+
+		updateEbook(true);
+	}
+	else if(mode == 25) // Set double page gap value
+	{
+		updateView({doublePageGap: value});
+
+		render.resized(doublePage.active());
+
+		if(save) updateReadingPagesConfig('readingDoublePageGap', value);
+		updateEbook(save);
 	}
 }
 
@@ -3616,7 +3689,7 @@ function getConfig(path = false, mainPath = '', key = false, _copy = false, pare
 			else
 				configData = {...configData, ...readingPagesConfig, key: readingPagesConfig.configKey};
 		}
-		else
+		else if(path)
 		{
 			key = getLabelConfigKey(path);
 			configData.key = key;
@@ -4155,6 +4228,38 @@ function generateEbookPagesDelayed()
 	}, 300);
 }
 
+function clampMargin(viewSize, value, type = 'horizontal')
+{
+	if(config.readingUsePercentageMargin)
+	{
+		if(value > 50)
+			value = 2;
+
+		if(type === 'horizontal')
+			value = Math.round(viewSize.width * value / 100);
+		else
+			value = Math.round(viewSize.height * value / 100);
+	}
+	else
+	{
+		value = Math.round(value);
+
+		if(type === 'horizontal')
+		{
+			const maxHorizontal = Math.round(viewSize.width * config.readingMaxPercentageMargin / 100);
+			value = Math.min(value, maxHorizontal);
+		}
+		else
+		{
+			const maxVertical = Math.round(viewSize.height * config.readingMaxPercentageMargin / 100);
+			value = Math.min(value, maxVertical);
+		}
+	}
+
+	value = Math.max(value, 0);
+	return value;
+}
+
 function readingMargin(data = false)
 {
 	if(readingIsEbook && _config.readingEbook.integrated)
@@ -4165,16 +4270,29 @@ function readingMargin(data = false)
 			bottom: 0,
 			left: 0,
 			right: 0,
+			doublePageGap: 0,
 		};
 	}
 	else
 	{
+		const viewSize = view.viewSize();
+
+		const marginConfig = _config.readingMargin;
+
+		const margin = data && data.margin !== undefined ? data.margin : marginConfig.margin;
+		const top = data && data.top !== undefined ? data.top : marginConfig.top;
+		const bottom = data && data.bottom !== undefined ? data.bottom : marginConfig.bottom;
+		const left = data && data.left !== undefined ? data.left : marginConfig.left;
+		const right = data && data.right !== undefined ? data.right : marginConfig.right;
+		const doublePageGap = data && data.doublePageGap !== undefined ? data.doublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : left);
+
 		return {
-			margin: data && data.margin !== undefined ? data.margin : _config.readingMargin.margin,
-			top: _config.readingWebtoon ? 0 : (data && data.top !== undefined ? data.top : _config.readingMargin.top),
-			bottom: _config.readingWebtoon ? 0 : (data && data.bottom !== undefined ? data.bottom : _config.readingMargin.bottom),
-			left: data && data.left !== undefined ? data.left : _config.readingMargin.left,
-			right: data && data.right !== undefined ? data.right : _config.readingMargin.right,
+			margin: clampMargin(viewSize, margin, 'horizontal'),
+			top: clampMargin(viewSize, _config.readingWebtoon ? 0 : top, 'vertical'),
+			bottom: clampMargin(viewSize, _config.readingWebtoon ? 0 : bottom, 'vertical'),
+			left: clampMargin(viewSize, left, 'horizontal'),
+			right: clampMargin(viewSize, right, 'horizontal'),
+			doublePageGap: clampMargin(viewSize, doublePageGap, 'horizontal'),
 		};
 	}
 }
@@ -4189,16 +4307,29 @@ function readingHorizontalsMargin(data = false)
 			bottom: 0,
 			left: 0,
 			right: 0,
+			doublePageGap: 0,
 		};
 	}
 	else
 	{
+		const viewSize = view.viewSize();
+
+		const marginConfig = _config.readingHorizontalsMargin;
+
+		const margin = data && data.horizontalsMargin !== undefined ? data.horizontalsMargin : marginConfig.margin;
+		const top = data && data.horizontalsTop !== undefined ? data.horizontalsTop : marginConfig.top;
+		const bottom = data && data.horizontalsBottom !== undefined ? data.horizontalsBottom : marginConfig.bottom;
+		const left = data && data.horizontalsLeft !== undefined ? data.horizontalsLeft : marginConfig.left;
+		const right = data && data.horizontalsRight !== undefined ? data.horizontalsRight : marginConfig.right;
+		const doublePageGap = data && data.horizontalsDoublePageGap !== undefined ? data.horizontalsDoublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : left);
+
 		return {
-			margin: data && data.horizontalsMargin !== undefined ? data.horizontalsMargin : _config.readingHorizontalsMargin.margin,
-			top: _config.readingWebtoon ? 0 : (data && data.horizontalsTop !== undefined ? data.horizontalsTop : _config.readingHorizontalsMargin.top),
-			bottom: _config.readingWebtoon ? 0 : (data && data.horizontalsBottom !== undefined ? data.horizontalsBottom : _config.readingHorizontalsMargin.bottom),
-			left: data && data.horizontalsLeft !== undefined ? data.horizontalsLeft : _config.readingHorizontalsMargin.left,
-			right: data && data.horizontalsRight !== undefined ? data.horizontalsRight : _config.readingHorizontalsMargin.right,
+			margin: clampMargin(viewSize, margin, 'horizontal'),
+			top: clampMargin(viewSize, _config.readingWebtoon ? 0 : top, 'vertical'),
+			bottom: clampMargin(viewSize, _config.readingWebtoon ? 0 : bottom, 'vertical'),
+			left: clampMargin(viewSize, left, 'horizontal'),
+			right: clampMargin(viewSize, right, 'horizontal'),
+			doublePageGap: clampMargin(viewSize, doublePageGap, 'horizontal'),
 		};
 	}
 }
@@ -5049,6 +5180,8 @@ function init()
 
 var touchTimeout, mouseleave = {lens: false, body: false, window: false}, isMouseenter = {document: true}, touchStart = false, magnifyingGlassOffset = false, readingCurrentPath = false, zoomMoveData = {}, magnifyingGlassScroll = {scrollTop: false, time: 0}, readingDragScroll = false, gamepadScroll = false, readingIsPdf = false, readingIsEbook = false, readingFile = false, readingFileC = false, gamepadAxesNow = 0, scrollInStart = false, scrollInEnd = false, trackingCurrent = false;
 
+let renderedFirstPage = false;
+
 //It starts with the reading of a comic, events, argar images, counting images ...
 async function read(path, index = 1, end = false, isPdf = false, isEbook = false, imagePath = false)
 {
@@ -5637,7 +5770,12 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 	readingFile = fileManager.file();
 	readingFileC = false;
 
+	const {promise: renderedFirstPagePromise, resolve: renderedFirstPageResolve} = Promise.withResolvers();
+	renderedFirstPage = renderedFirstPagePromise;
+
 	render.setOnRender((doublePage.active() && imagesNum > 1 ? 2 : 1), function() {
+
+		renderedFirstPageResolve();
 
 		const contentRight = template._contentRight();
 
@@ -5797,6 +5935,8 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 	progress.setInterval();
 
 	startWithPrevZoom();
+
+	tabs.update(true); // Ensure activeTab are up-to-date
 }
 
 module.exports = {
@@ -5851,6 +5991,7 @@ module.exports = {
 	dragZoom: dragZoom,
 	fixBlurOnZoom: fixBlurOnZoom,
 	applyScale: applyScale,
+	goToZoom: goToZoom,
 	applyZoom: applyZoom,
 	activeMagnifyingGlass: activeMagnifyingGlass,
 	changeMagnifyingGlass: changeMagnifyingGlass,
@@ -5934,6 +6075,7 @@ module.exports = {
 	rotateImage: rotateImage,
 	setIsLoaded: function(value){isLoaded=value},
 	isLoaded: function(value){return isLoaded},
+	renderedFirstPage(){return renderedFirstPage},
 	manga: readingManga,
 	margin: readingMargin,
 	globalZoom: readingGlobalZoom,

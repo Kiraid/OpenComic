@@ -173,6 +173,8 @@
 			"marginHorizontal": "Vodorovné odsazení",
 			"marginVertical": "Svislé odsazení",
 			"differentMarginInHorizontals": "Jiné u širokých",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Dvojtá stránka",
@@ -340,7 +342,11 @@
 		"general": "",
 		"reading": {
 			"main": "",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "",
+			"maxPercentageMargin": "",
 			"globalZoom": "",
 			"globalZoomSlide": "",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "",
 			"showLibraryPath": "",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "",
 			"zoomIn": "Přiblížit",
 			"zoomOut": "Oddálit",
-			"zoomUp": "",
-			"zoomDown": "",
-			"zoomLeft": "",
-			"zoomRight": "",
+			"zoomUp": "Posunout nahoru",
+			"zoomDown": "Posunout dolů",
+			"zoomLeft": "Posunout doleva",
+			"zoomRight": "Posunout doprava",
+			"zoomToTop": "Posunout na začátek stránky",
+			"zoomToBottom": "Posunout na konec stránky",
 			"toggleFullScreen": "Na celou obrazovku"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Znovu načíst",
 			"forceReload": "Přinutit znovu načíst",
 			"toggleDevTools": "Vyp/Zapnout vývojářské nástroje"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Pomoc",

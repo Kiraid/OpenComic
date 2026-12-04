@@ -4,7 +4,7 @@ const requestFileAccess = require(p.join(appDir, '.dist/file-manager/request-fil
 	pdfImagesProvider = require(p.join(appDir, '.dist/file-manager/pdf-images-provider.mjs')).default,
 	compressedStreamReader = require(p.join(appDir, '.dist/file-manager/compressed-stream-reader.mjs')).default;
 
-var un7z = false, bin7z = false, fastXmlParser = false, Minimatch = false;
+var native7z = false, fastXmlParser = false, Minimatch = false;
 
 var file = function(path, _config = false) {
 
@@ -170,40 +170,57 @@ var file = function(path, _config = false) {
 		return this.config.filtered ? filtered(files, this.config.specialFiles) : files;
 	}
 
-	this.readDir = function(path = false, _realPath = false) {
+	this.readDir = async function(path = false, _realPath = false) {
 
 		path = path || this.path;
 		_realPath = _realPath || realPath(path, -1);
 
-		let _this = this;
-
 		this.macosStartAccessingSecurityScopedResource(_realPath);
 
-		return fsp.readdir(_realPath, {withFileTypes: !_this.config.fastRead}).then(function(_files){
+		const _files = await fsp.readdir(_realPath, {withFileTypes: !this.config.fastRead});
+		let files = [];
 
-			let files = [];
-
-			if(_files)
+		if(_files)
+		{
+			for(const file of _files)
 			{
-				for(let i = 0, len = _files.length; i < len; i++)
+				const name = this.config.fastRead ? file : file.name;
+
+				const filePath = fastJoin(path, name);
+				const retrunPath = filePath;
+
+				let isDirectory = false;
+
+				if(!this.config.fastRead)
 				{
-					let name = _this.config.fastRead ? _files[i] : _files[i].name;
+					if(file.isDirectory())
+					{
+						isDirectory = true;
+					}
+					else if(file.isSymbolicLink())
+					{
+						try
+						{
+							isDirectory = (await fsp.stat(fastJoin(_realPath, name))).isDirectory();
+						}
+						catch(error)
+						{
+							console.error(error);
+						}
+					}
 
-					let filePath = fastJoin(path, name);
-					let retrunPath = filePath;
-
-					if(!_this.config.fastRead && _files[i].isDirectory())
-						files.push({name: name, path: retrunPath, folder: true, compressed: false});
-					else if(compatible.compressed(filePath))
-						files.push({name: name, path: retrunPath, folder: false, compressed: true});
-					else
-						files.push({name: name, path: retrunPath, folder: false, compressed: false});
 				}
+
+				if(isDirectory)
+					files.push({name: name, path: retrunPath, folder: true, compressed: false});
+				else if(compatible.compressed(filePath))
+					files.push({name: name, path: retrunPath, folder: false, compressed: true});
+				else
+					files.push({name: name, path: retrunPath, folder: false, compressed: false});
 			}
+		}
 
-			return files;
-
-		});
+		return files;
 
 	}
 
@@ -668,7 +685,7 @@ var file = function(path, _config = false) {
 
 		path = path || this.path;
 
-		const name = p.parse(path).name;
+		const name = isCompressed(path) ? p.parse(path).name : p.basename(path);
 		const regex = new RegExp('^(?:[\-\s0-9+])?(?:'+pregQuote(name)+'(?:[_-]?(?:cover|default|folder|series|poster|thumbnail))?'+(inside ? '|cover|default|folder|series|poster|thumbnail' : '')+')(?:[\-\s0-9+])?\.[a-z0-9]+$');
 
 		const len = files.length;
@@ -963,7 +980,7 @@ var file = function(path, _config = false) {
 
 		if(macosMAS)
 		{
-			let securityScopedBookmarks = storage.get('securityScopedBookmarks');
+			let securityScopedBookmarks = storage.get('securityScopedBookmarks') || {};
 			let segments = splitPath(path);
 
 			if(!segments[0])
@@ -1400,6 +1417,9 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 					comicInfo[key] = comicInfo[key]['#text'];
 				}
 			}
+
+			const writers = Array.isArray(comicInfo.Writer) ? comicInfo.Writer : [comicInfo.Writer];
+			comicInfo.Writer = writers.map(writer => typeof writer === 'string' ? writer : writer?.['#text'] || '').filter(Boolean).join(', ');
 
 			// https://anansi-project.github.io/docs/category/schemas
 			return {
@@ -2099,17 +2119,18 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 	}
 
-	this.stackBySize = function(only, optimalFileSize = 30, maxItems = 100) {
+	this.stackBySize = function(only, optimalFileSize = 30, maxItems = 100, noStack = false) {
 
 		if(!only)
+			return [only];
+
+		if(noStack)
 			return [only];
 
 		optimalFileSize *= 1024 * 1024; // In bytes
 
 		const numThreads = threads.num();
 		const tasks = [];
-
-		const maxArgLength = getMaxArgLength();
 
 		const status = {
 			tasks: {},
@@ -2122,9 +2143,8 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 		{
 			const name = only[i];
 			const fileSize = fileSizes.get(p.join(this.path, name)) ?? (1024 * 100); // If the size is not known, it is considered to be 100KB.
-			const argLength = Buffer.byteLength(name, 'utf8') + 3; // + quotes/separator overhead
 
-			const task = getOptimalTask(fileSize, status, optimalFileSize, maxItems, numThreads, argLength, maxArgLength);
+			const task = getOptimalTask(fileSize, status, optimalFileSize, maxItems, numThreads);
 
 			if(!tasks[task]) tasks[task] = [];
 			tasks[task].push(name); 
@@ -2134,61 +2154,21 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 	}
 
-	this.isFullyWrittenToDisk = async function(path, realPath, prevDiskSize = 0, intent = 0) {
-
-		const fileSize = fileSizes.get(path) ?? 0;
-		const stat = await fsp.stat(realPath);
-		const diskSize = stat.size;
-
-		if((intent < 6 || prevDiskSize !== diskSize) && (diskSize !== fileSize || (intent === 0 && diskSize === 0))) // Not fully written to disk, try again in 5 milliseconds
-		{
-			await app.sleep(5);
-
-			return this.isFullyWrittenToDisk(path, realPath, diskSize, intent + 1);
-		}
-
-		return true;
-
-	}
-
-	this.fixUnsupportedCharsInWindows = function(path) {
-
-		if(process.platform !== 'win32')
-			return path;
-
-		// Replace dots and spaces at the end of the filename
-		path = path.replace(/([\. ]+)([\\\/]|$)/g, function(match, unsupported, separator) {
-
-			return '_'.repeat(unsupported.length)+separator;
-
-		});
-
-		// Replace unsupported characters
-		path = path.replace(/[<>:|?*"]/g, '_');
-
-		return path;
-
-	}
-
 	// 7z
 	this._7z = false;
 
-	this.open7z = async function(extract = false, only = '') {
+	this.open7z = async function() {
 
 		// Not support this cache
 		// if(this._7z) return this._7z;
 
-		if(un7z === false) un7z = require('node-7z');
-		if(bin7z === false) bin7z = asarToAsarUnpacked(require('7zip-bin-full').path7z);
+		if(native7z === false) native7z = (await require(p.join(appDir, '.dist/7zip-native.mjs')).default).Archive;
 
 		this.macosStartAccessingSecurityScopedResource(this.realPath);
 
-		if(extract)
-			this._7z = un7z.extractFull(this.realPath, this.tmp, {$bin: bin7z, $progress: true, $cherryPick: only, charset: 'UTF-8', listFileCharset: 'UTF-8', password: filePassword.get(this.realPath)});
-		else
-			this._7z = un7z.list(this.realPath, {$bin: bin7z, charset: 'UTF-8', listFileCharset: 'UTF-8', password: filePassword.get(this.realPath)});
+		// native7z.concurrency(16);
 
-		return this._7z;
+		return native7z.open(this.realPath, {password: await filePassword.get(this.realPath), deflateBufferSize: 1024 * 256});
 
 	}
 
@@ -2199,64 +2179,40 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 		return threads.job(optimalThreads.readKey, {useThreads: optimalThreads.read}, async function() {
 
-			return new Promise(async function(resolve, reject) {
+			const files = [];
+			const archive = await self.open7z();
 
-				let readSome = false;
-				let endEvent = false;
+			try
+			{
+				const entries = await archive.entries();
 
-				const files = [];
-				const _7z = await self.open7z();
+				for(let i = 0, len = entries.length; i < len; i++)
+				{
+					const entry = entries[i];
 
-				_7z.on('data', function(data) {
+					if(entry.isDirectory && !entry.size) // Ignore directories
+						continue;
 
-					if(data.file)
-					{
-						if(/^D/.test(data.attributes) && !data.size) // Ignore directories
-							return;
+					const originalName = self.removeTmp(p.normalize(entry.path));
+					const name = self.removeTmp(p.normalize(entry.extractedPath));
+					const same = originalName === name ? true : false;
 
-						const originalName = self.removeTmp(p.normalize(data.file));
-						const name = self.fixUnsupportedCharsInWindows(originalName);
-						const same = originalName === name ? true : false;
+					files.push({name: name, fixedName: (!same ? name : ''), originalName: (!same ? originalName : ''), path: p.join(self.path, name), fileSize: Number(entry.size)});
+					self.setFileStatus(name, {extracted: false});
+				}
 
-						files.push({name: name, fixedName: (!same ? name : ''), originalName: (!same ? originalName : ''), path: p.join(self.path, name), fileSize: data.size});
-						self.setFileStatus(name, {extracted: false});
-
-						readSome = true;
-					}
-
-				}).on('end', function(data) {
-
-					endEvent = true;
-
-					self.files = self.filesToMultidimension(files);
-					resolve(self.files);
-
-				}).on('error', function(error){
-
-					if(readSome)
-					{
-						//self.saveErrorToCache(error);
-						dom.compressedError(error, false, sha1(self.path), self.path);
-
-						// Just in case the 'end' event is not called
-						setTimeout(function() {
-
-							if(endEvent)
-								return;
-
-							self.files = self.filesToMultidimension(files);
-							resolve(self.files);
-
-						}, 5000);
-					}
-					else
-					{
-						reject(error);
-					}
-
-				});
-
-			});
+				self.files = self.filesToMultidimension(files);
+				return self.files;
+			}
+			catch(error)
+			{
+				console.error(error);
+				throw error;
+			}
+			finally
+			{
+				await archive.close();
+			}
 
 		});
 		
@@ -2266,13 +2222,14 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 		const self = this;
 		const optimalThreads = getOptimalThreads(this.realPath);
+		const singleDiskConcurrency = optimalThreads.extract === threads.SINGLE ? true : false;
 
 		const only = [];
 		const extractName = {};
 
 		const onlyLen = this.config._only ? this.config._only.length : false;
 
-		// Use the original file name and not the extracted one, which may be different on Windows due to incompatibility with certain characters (fixUnsupportedCharsInWindows)
+		// Use original archive paths for selection; extractedPath is the platform-adjusted output name.
 		for(let i = 0; i < onlyLen; i++)
 		{
 			const file = this.config._only[i];
@@ -2285,119 +2242,108 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 			}
 		}
 
+		const ext = app.extname(this.realPath);
+		const is7z = ext === '7z' || ext === 'cb7';
+
+		const MAX_FILES = 1000000;
+		const OPTIMAL_FILE_SIZE = is7z || singleDiskConcurrency ? 1000000 : 30;
+
+		let tasks = this.stackBySize(only || false, OPTIMAL_FILE_SIZE, MAX_FILES, optimalThreads.extract === threads.SINGLE);
+		tasks = rebalanceTasks(tasks);
+		const promises = [];
+
 		this.progressIndex = 1;
 
-		const tasks = this.stackBySize(only || false, 30, 100);
-		const promises = [];
+		let extractedSome = false;
+		let error = false;
 
 		for(let i = 0, len = tasks.length; i < len; i++)
 		{
 			const onlyStack = tasks[i];
 
-			let extractedSome = false;
-			let hasError = false;
-
 			promises.push(threads.job(optimalThreads.extractKey, {useThreads: optimalThreads.extract}, async function() {
 
-				return new Promise(async function(resolve, reject) {
+				let archive = false;
 
-					const waitDisk = [];
-					const _7z = await self.open7z(true, onlyStack);
+				try
+				{
+					archive = await self.open7z();
 
-					_7z.on('data', function(data) {
+					await archive.extractToFolder(self.tmp, {
+						...(onlyStack ? {paths: onlyStack.map(name => name.replace(/\\/g, '/'))} : {}),
+						concurrency: 1,
+						overwrite: true,
+						maxBytes: null,
+						onExtract: function({entry, outputPath, percent}) {
 
-						const extract = data.status == 'extracted' ? true : false;
-
-						if(extract)
-						{
-							waitDisk.push(new Promise(async function(_resolve) {
-
+							if(onlyLen)
 								self.setProgress(self.progressIndex++ / onlyLen);
-
-								let name = self.removeTmp(p.normalize(data.file));
-								name = extractName[name] || name;
-
-								const path = p.join(self.path, name);
-								const realPath = p.join(self.tmp, name);
-
-								await self.isFullyWrittenToDisk(path, realPath);
-
-								self.setFileStatus(name, {extracted: extract});
-								self.whenExtractFile(path);
-
-								extractedSome = true;
-								_resolve();
-
-							}));
-						}
-
-					}).on('progress', function(progress) {
-
-						if(!onlyLen)
-							self.setProgress(progress.percent / 100);
-
-					}).on('end', async function() {
-
-						if(!hasError)
-						{
-							await Promise.all(waitDisk);
-							resolve();
-						}
-
-					}).on('error', async function(error) {
-
-						hasError = true;
-
-						if(filePassword.check(error))
-						{
-							if(fs.existsSync(self.tmp))
-								fs.rmSync(self.tmp, {recursive: true});
-
-							if(!self.config.fromThumbnailsGeneration)
-							{
-								const password = await filePassword.request(self.path);
-
-								if(password)
-								{
-									if(!fs.existsSync(self.tmp))
-										fs.mkdirSync(self.tmp);
-
-									resolve(self.extract7z());
-								}
-								else
-								{
-									self.rejectAllWhenExtractFile();
-									reject(error);
-								}
-							}
 							else
-							{
-								self.rejectAllWhenExtractFile();
-								reject(error);
-							}
-						}
-						else if(extractedSome)
-						{
-							self.saveErrorToCache(error);
-							dom.compressedError(error, false, sha1(self.path), self.path);
+								self.setProgress(percent / 100);
 
-							await Promise.all(waitDisk);
-							resolve();
-						}
-						else
-						{
-							reject(error);
-						}
+							const originalName = self.removeTmp(p.normalize(entry.path));
+							const name = extractName[originalName] || p.relative(self.tmp, outputPath);
 
+							const path = p.join(self.path, name);
+
+							self.setFileStatus(name, {extracted: true});
+							self.whenExtractFile(path);
+
+							extractedSome = true;
+
+						},
 					});
-
-				});
+				}
+				catch(_error)
+				{
+					console.error(_error);
+					error = _error;
+				}
+				finally
+				{
+					if(archive)
+						await archive.close();
+				}
 
 			}));
-
 		}
 
 		await Promise.all(promises);
+
+		if(error)
+		{
+			if(filePassword.check(error))
+			{
+				if(fs.existsSync(this.tmp))
+					fs.rmSync(this.tmp, {recursive: true});
+
+				if(!this.config.fromThumbnailsGeneration)
+				{
+					const password = await filePassword.request(this.path);
+
+					if(password)
+					{
+						if(!fs.existsSync(this.tmp))
+							fs.mkdirSync(this.tmp);
+
+						return this.extract7z();
+					}
+				}
+
+				this.rejectAllWhenExtractFile();
+				throw error;
+			}
+
+			if(extractedSome)
+			{
+				this.saveErrorToCache(error);
+				dom.compressedError(error, false, sha1(this.path), this.path);
+			}
+			else
+			{
+				throw error;
+			}
+		}
 
 		this.setProgress(1);
 
@@ -3050,7 +2996,7 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 		if(macosMAS)
 		{
-			let securityScopedBookmarks = storage.get('securityScopedBookmarks');
+			let securityScopedBookmarks = storage.get('securityScopedBookmarks') || {};
 			let segments = splitPath(path);
 
 			if(!segments[0])
@@ -3197,8 +3143,27 @@ function globalWhenExtractFileReject(path)
 }
 
 // Use this to remove generated vector images if window.devicePixelRatio is changed
+let fileManagerInitialized = false, removeTmpVectorPending = false;
+
+function onAppInitialized()
+{
+	fileManagerInitialized = true;
+
+	if(removeTmpVectorPending)
+	{
+		removeTmpVectorPending = false;
+		removeTmpVector();
+	}
+}
+
 async function removeTmpVector()
 {
+	if(!fileManagerInitialized)
+	{
+		removeTmpVectorPending = true;
+		return;
+	}
+
 	let file = fileManager.file(tempFolder);
 	let folders = await file.read();
 
@@ -3763,7 +3728,9 @@ function ignoreFilesRegex(ignoreFilesRegex = false, force = false)
 				optimizationLevel: 2,
 			});
 
-			regex = mm.makeRe();
+			regex = {
+				test: (string) => mm.match(string),
+			};
 		}
 
 		list.push(regex);
@@ -3902,7 +3869,7 @@ function macosSecurityScopedBookmarks(files)
 {
 	if(macosMAS && files.bookmarks && files.bookmarks[0])
 	{
-		let securityScopedBookmarks = storage.get('securityScopedBookmarks');
+		let securityScopedBookmarks = storage.get('securityScopedBookmarks') || {};
 
 		for(let i = 0, len = files.bookmarks.length; i < len; i++)
 		{
@@ -3921,7 +3888,7 @@ function macosStartAccessingSecurityScopedResource(path) {
 
 	if(macosMAS)
 	{
-		const securityScopedBookmarks = storage.get('securityScopedBookmarks');
+		const securityScopedBookmarks = storage.get('securityScopedBookmarks') || {};
 		const segments = splitPath(path);
 
 		if(!segments[0])
@@ -4010,17 +3977,6 @@ function getOptimalThreads(path = false)
 		return {readKey: 'readUsingThreads', extractKey: 'extractUsingThreads', read: threads.ALL, extract: threads.ALL};
 }
 
-// Max length (In characters/bytes) supported for a single command line, with a safety margin
-function getMaxArgLength()
-{
-	if(process.platform === 'win32')
-		return 32767 * 0.7; // CreateProcess command line limit is 32767 characters
-	else if(process.platform === 'darwin')
-		return 256 * 1024 * 0.5; // macOS ARG_MAX is usually around 256KB
-	else
-		return 2 * 1024 * 1024 * 0.5; // Linux ARG_MAX is usually around 2MB
-}
-
 function getOptimalTask(fileSize, status, optimalFileSize, maxItems, numThreads, argLength = 0, maxArgLength = Infinity)
 {
 	if(!status.tasks[status.current])
@@ -4095,7 +4051,26 @@ function getOptimalTask(fileSize, status, optimalFileSize, maxItems, numThreads,
 	}
 
 	return current;
+}
 
+function rebalanceTasks(tasks)
+{
+    const numTasks = tasks.length;
+    if(!numTasks) return [];
+
+	const flat = tasks.flat();
+	const len = flat.length;
+
+	const avg = Math.ceil(len / numTasks);
+	const rebalance = Array.from({length: numTasks}, () => []);
+
+	for(let i = 0; i < len; i++)
+	{
+		const group = Math.min(Math.floor(i / avg), numTasks - 1);
+		rebalance[group].push(flat[i]);
+	}
+
+	return rebalance;
 }
 
 async function readChunk(filePath, {start, size})
@@ -4287,11 +4262,13 @@ module.exports = {
 	macosStartAccessingSecurityScopedResource: macosStartAccessingSecurityScopedResource,
 	getOptimalThreads: getOptimalThreads,
 	getOptimalTask: getOptimalTask,
+	rebalanceTasks: rebalanceTasks,
 	readChunk: readChunk,
 	dirSize: dirSize,
 	dirSizeSync: dirSizeSync,
 	copyToTmp: copyToTmp,
 	fileToBlob: fileToBlob,
+	onAppInitialized: onAppInitialized,
 	bufferToBlob: bufferToBlob,
 	getBlob: getBlob,
 	revokeObjectURL: revokeObjectURL,

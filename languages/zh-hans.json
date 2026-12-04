@@ -68,17 +68,17 @@
 			"setAsPosterFolders": "将图片设置为另一个文件夹的海报",
 			"posterSetSuccessfully": "该图片已设置为海报",
 			"saveImage": "保存图片",
-			"saveAiImage": "保存 AI 图片",
+			"saveAiImage": "保存经 AI 处理后的图像",
 			"saveAllImages": "保存所有图片",
-			"saveAllAiImages": "",
+			"saveAllAiImages": "保存所有经 AI 处理后的图像",
 			"saveBookmarksImages": "保存当前已加书签的图片",
 			"saveAllBookmarksImages": "保存所有已加书签的图片",
 			"saveImagesMessage": "图片已成功保存",
 			"saveImageMessage": "图片已成功保存",
-			"saveImagesProgress": "",
-			"preprocessImagesWithAI": "",
-			"preprocessImagesWithAINotConfigured": "",
-			"preprocessImagesWithAIProgress": "",
+			"saveImagesProgress": "正在保存图像",
+			"preprocessImagesWithAI": "使用 AI 预处理图像",
+			"preprocessImagesWithAINotConfigured": "所选文件未配置 AI",
+			"preprocessImagesWithAIProgress": "使用 AI 进行图像预处理",
 			"copyImage": "将图像复制到剪贴板",
 			"copyImageMessage": "图像已复制到剪贴板",
 			"addBlankPageLeft": "在左侧添加空白页",
@@ -167,16 +167,18 @@
 			"rotateHorizontals": "旋转水平线",
 			"rotateLeft": "向左旋转",
 			"rotateRight": "向右旋转",
-			"rotateUpsideDown": "倒转",
+			"rotateUpsideDown": "上下翻转",
 			"forceSinglePage": "每次只显示一页",
 			"margin": "边距",
 			"marginHorizontal": "水平边距",
 			"marginVertical": "垂直边距",
-			"differentMarginInHorizontals": "横幅画面差异",
+			"differentMarginInHorizontals": "水平方向不同",
+			"differentGapInDoublePages": "双页之间的间距各不相同",
+			"doublePageGap": "双页间距",
 			"increaseHorizontalMargin": "增加水平边距",
 			"decreaseHorizontalMargin": "减少水平边距",
-			"doublePage": "双页展示",
-			"doNotApplyToHorizontals": "不用于横幅画面",
+			"doublePage": "双页",
+			"doNotApplyToHorizontals": "请勿应用于水平面",
 			"alignWithNextHorizontal": "与下一个水平对齐",
 			"blankPage": "开头空白页",
 			"readingDelaySkip": "漫画切换延迟",
@@ -245,8 +247,8 @@
 			"downloadingAiModel": "下载 AI 模型",
 			"maxMegapixels": "最大输入图像分辨率（百万像素）",
 			"openComicModels": "OpenComic AI 模型",
-			"customModels": "",
-			"emptyCustomModels": "",
+			"customModels": "自定义模型",
+			"emptyCustomModels": "无自定义模型",
 			"otherModels": "其他模型",
 			"autoScale": "自动比例",
 			"scale": "比例",
@@ -340,21 +342,26 @@
 		"general": "常规设置",
 		"reading": {
 			"main": "阅读设置",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "最大水平和垂直边距",
+			"maxPercentageMargin": "",
 			"globalZoom": "全局缩放而不是逐个图片（垂直阅读）",
 			"globalZoomSlide": "全局缩放而不是逐个图片（幻灯片阅读）",
-			"startWithPrevZoom": "",
-			"resetZoomButtonToPrevZoom": "",
+			"startWithPrevZoom": "从之前的缩放级别开始阅读",
+			"resetZoomButtonToPrevZoom": "将“重置缩放”按钮设置为恢复至之前的缩放级别，而非还原为原始尺寸。",
 			"moveZoomWithMouse": "使用鼠标移动缩放（禁用通过拖放移动）",
 			"scrollWithMouse": "通过沿着屏幕边缘移动鼠标来滚动（禁用拖放滚动）",
 			"goNextPrevChapterWithScroll": "使用鼠标滚动转到下一章/上一章（垂直阅读）",
 			"turnPagesWithMouseWheel": "使用鼠标滚轮翻页（按住 Ctrl 键才可缩放）",
 			"autodetectWebtoon": "自动检测网络漫画（条漫）",
 			"disableThumbnails": "禁用缩略图（显示文件名）",
+			"sensitivityInZoom": "缩放时的灵敏度",
 			"mouseWheelSensitivityInZoom": "缩放时鼠标滚轮灵敏度",
-			"zoomMoveStep": "缩放移动速度",
-			"scrollMovePercent": "",
-			"scrollMovePercentInVerticalMode": "",
+			"zoomMoveStep": "缩放平移距离",
+			"scrollMovePercent": "滚动移动百分比（网络漫画模式）",
+			"scrollMovePercentInVerticalMode": "在垂直阅读模式下使用基于百分比的滚动方式",
 			"rotateHorizontalsAnticlockwise": "旋转水平图像时，逆时针旋转",
 			"startReadingInFullScreen": "开始全屏阅读",
 			"trackingAtTheEnd": "在章节/卷末尾进行跟踪",
@@ -379,9 +386,9 @@
 			"imagesToPreloadDescription": "图像已预先渲染，因此在向前导航时即可使用（插值和AI）"
 		},
 		"ai": {
-			"main": "",
-			"customModelsFolder": "",
-			"customModelsFolderDescription": ""
+			"main": "AI",
+			"customModelsFolder": "自定义模型文件夹",
+			"customModelsFolderDescription": "存储自定义 AI 模型的文件夹。此文件夹中的模型可与 OpenComic 自带的模型配合使用。请参阅{{{linkStart}}}文档{{{linkEnd}}}。"
 		},
 		"colorProfile": {
 			"main": "颜色配置",
@@ -426,10 +433,11 @@
 			"showFullPathOpened": "打开文件或文件夹时显示完整路径",
 			"showLibraryPath": "在标题路径中显示库、收藏夹、标签等",
 			"showFileExtension": "在文件列表中显示文件扩展名",
+			"switchToNewTab": "打开新标签页时，立即切换至该标签页",
 			"openFilesInNewTab": "在新标签页中打开文件（仅适用于从 OpenComic 外部打开的文件）",
 			"openFilesInNewWindow": "在新窗口中打开文件（仅适用于从 OpenComic 外部打开的文件）",
 			"recentlyOpenedItems": "最近打开的要保存的项目数",
-			"recentWindows": ""
+			"recentWindows": "要保存的最近窗口的数量"
 		},
 		"saveImages": {
 			"main": "保存图片",
@@ -466,8 +474,8 @@
 				"confirmDelete": "您确定要删除此自定义主题吗？"
 			},
 			"communityThemes": {
-				"main": "",
-				"contribute": ""
+				"main": "社区主题",
+				"contribute": "贡献一个主题"
 			}
 		},
 		"releases": {
@@ -525,7 +533,10 @@
 				"goTo7": "转到标签页 7",
 				"goTo8": "转到标签页 8",
 				"goTo9": "转到标签页 9",
-				"goToLast": "转到最后一个标签页"
+				"goToLast": "转到最后一个标签页",
+				"new": "在新标签页中打开",
+				"close": "关闭当前标签页",
+				"reopenClosed": "重新打开已关闭的标签页"
 			}
 		},
 		"tapZones": {
@@ -587,21 +598,23 @@
 			"openFolder": "打开文件夹",
 			"addFile": "添加文件",
 			"addFolder": "添加文件夹",
-			"recentWindows": "",
-			"tabsNum": "",
+			"recentWindows": "最近的窗口",
+			"tabsNum": "{{num}} 个标签页",
 			"quit": "退出"
 		},
 		"view": {
 			"main": "显示",
 			"resetZoom": "重置缩放",
-			"prevZoom": "",
+			"prevZoom": "上一次缩放",
 			"originalSize": "原始尺寸",
 			"zoomIn": "放大",
 			"zoomOut": "缩小",
-			"zoomUp": "向上缩放",
-			"zoomDown": "向下缩放",
-			"zoomLeft": "向左缩放",
-			"zoomRight": "向右缩放",
+			"zoomUp": "向上平移",
+			"zoomDown": "向下平移",
+			"zoomLeft": "向左平移",
+			"zoomRight": "向右平移",
+			"zoomToTop": "平移到页面顶部",
+			"zoomToBottom": "平移到页面底部",
 			"toggleFullScreen": "全屏"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "重载",
 			"forceReload": "强制重载",
 			"toggleDevTools": "开发者工具"
+		},
+		"window": {
+			"main": "窗口",
+			"newTab": "新标签页",
+			"newWindow": "新窗口"
 		},
 		"help": {
 			"main": "帮助",

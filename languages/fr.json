@@ -173,6 +173,8 @@
 			"marginHorizontal": "Marge horizontale",
 			"marginVertical": "Marge verticale",
 			"differentMarginInHorizontals": "Différente pour les horizontales",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "Augmenter la marge horizontale",
 			"decreaseHorizontalMargin": "Diminuer la marge horizontale",
 			"doublePage": "Double page",
@@ -340,7 +342,11 @@
 		"general": "Général",
 		"reading": {
 			"main": "Préférences de lecture",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Marge horizontale et verticale maximale",
+			"maxPercentageMargin": "",
 			"globalZoom": "Zoom global au lieu d’image par image (Lecture verticale)",
 			"globalZoomSlide": "Zoom global au lieu d’image par image (Lecture en diapos)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Tourner les pages avec la molette (Zoom uniquement avec la touche Ctrl enfoncée)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "Sensibilité de la molette lors du zoom",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Afficher le chemin complet lors de l’ouverture d’un fichier ou dossier",
 			"showLibraryPath": "Afficher bibliothèque, favoris, étiquettes, etc. dans le chemin de l’en-tête",
 			"showFileExtension": "Afficher l’extension dans la liste de fichiers",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "Ouvrir les fichiers dans une nouvelle fenêtre (s’applique uniquement aux fichiers ouverts en dehors d’OpenComic)",
 			"recentlyOpenedItems": "Nombre d’éléments à conserver dans « Récemment ouverts »",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Taille d’origine",
 			"zoomIn": "Zoom avant",
 			"zoomOut": "Zoom arrière",
-			"zoomUp": "Zoom vers le haut",
-			"zoomDown": "Zoom vers le bas",
-			"zoomLeft": "Zoom vers la gauche",
-			"zoomRight": "Zoom vers la droite",
+			"zoomUp": "Déplacer la vue vers le haut",
+			"zoomDown": "Déplacer la vue vers le bas",
+			"zoomLeft": "Déplacer la vue vers la gauche",
+			"zoomRight": "Déplacer la vue vers la droite",
+			"zoomToTop": "Déplacer la vue en haut de la page",
+			"zoomToBottom": "Déplacer la vue en bas de la page",
 			"toggleFullScreen": "Plein écran"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Recharger",
 			"forceReload": "Forcer le rechargement",
 			"toggleDevTools": "Basculer les DevTools"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Aide",

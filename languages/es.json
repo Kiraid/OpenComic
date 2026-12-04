@@ -173,6 +173,8 @@
 			"marginHorizontal": "Margen horizontal",
 			"marginVertical": "Margen vertical",
 			"differentMarginInHorizontals": "Diferente en las horizontales",
+			"differentGapInDoublePages": "Diferente en las páginas dobles",
+			"doublePageGap": "Espacio entre páginas dobles",
 			"increaseHorizontalMargin": "Aumentar el margen horizontal",
 			"decreaseHorizontalMargin": "Disminuir el margen horizontal",
 			"doublePage": "Doble página",
@@ -340,7 +342,11 @@
 		"general": "General",
 		"reading": {
 			"main": "Preferencias de lectura",
+			"usePercentageMargin": "Usar margen basado en porcentaje",
+			"alignToPageBounds": "Alinear a los límites de la página",
+			"alignToPageBoundsDescription": "Alinear a los límites de la página en lugar de a los márgenes en la lectura vertical y al hacer zoom",
 			"maxMargin": "Margen horizontal y vertical máximo",
+			"maxPercentageMargin": "Limitar el margen a este porcentaje de la vista",
 			"globalZoom": "Zoom global en vez de imagen a imagen (Lectura vertical)",
 			"globalZoomSlide": "Zoom global en vez de imagen a imagen (Lectura horizontal)",
 			"startWithPrevZoom": "Empezar la lectura con el nivel de zoom anterior",
@@ -351,8 +357,9 @@
 			"turnPagesWithMouseWheel": "Pasar páginas con la rueda del ratón (Zoom solo con la tecla Ctrl presionada)",
 			"autodetectWebtoon": "Autodetectar webtoon",
 			"disableThumbnails": "Desactivar miniaturas (Mostrar nombres de los archivos)",
+			"sensitivityInZoom": "Sensibilidad al hacer zoom",
 			"mouseWheelSensitivityInZoom": "Sensibilidad de la rueda del ratón al hacer zoom",
-			"zoomMoveStep": "Velocidad de desplazamiento con zoom",
+			"zoomMoveStep": "Distancia de desplazamiento con zoom",
 			"scrollMovePercent": "Porcentaje de desplazamiento (Modo Webtoon)",
 			"scrollMovePercentInVerticalMode": "Usar desplazamiento basado en porcentaje en el modo de lectura vertical",
 			"rotateHorizontalsAnticlockwise": "Al rotar imágenes horizontales hacerlo en sentido antihorario",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Mostrar la ruta completa al abrir un archivo o carpeta",
 			"showLibraryPath": "Mostrar la biblioteca, favoritos, etiquetas, etc. en la ruta del encabezado",
 			"showFileExtension": "Mostrar la extensión del archivo en la lista de archivos",
+			"switchToNewTab": "Cuando se abra una nueva pestaña, cambiar a ella inmediatamente",
 			"openFilesInNewTab": "Abrir archivos en una nueva pestaña (Solo se aplica a archivos abiertos desde fuera de la aplicación)",
 			"openFilesInNewWindow": "Abrir archivos en una nueva ventana (Solo se aplica a archivos abiertos desde fuera de la aplicación)",
 			"recentlyOpenedItems": "Número de elementos a guardar en Abierto recientemente",
@@ -525,7 +533,10 @@
 				"goTo7": "Ir a la pestaña 7",
 				"goTo8": "Ir a la pestaña 8",
 				"goTo9": "Ir a la pestaña 9",
-				"goToLast": "Ir a la última pestaña"
+				"goToLast": "Ir a la última pestaña",
+				"new": "Abrir nueva pestaña",
+				"close": "Cerrar pestaña actual",
+				"reopenClosed": "Reabrir pestaña cerrada"
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Tamaño original",
 			"zoomIn": "Ampliar zoom",
 			"zoomOut": "Reducir zoom",
-			"zoomUp": "Zoom hacia arriba",
-			"zoomDown": "Zoom hacia abajo",
-			"zoomLeft": "Zoom hacia la izquierda",
-			"zoomRight": "Zoom hacia la derecha",
+			"zoomUp": "Desplazar hacia arriba",
+			"zoomDown": "Desplazar hacia abajo",
+			"zoomLeft": "Desplazar hacia la izquierda",
+			"zoomRight": "Desplazar hacia la derecha",
+			"zoomToTop": "Desplazar hasta el principio de la página",
+			"zoomToBottom": "Desplazar hasta el final de la página",
 			"toggleFullScreen": "Pantalla completa"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Recargar",
 			"forceReload": "Recargar de forma forzada",
 			"toggleDevTools": "Herramientas para desarrolladores"
+		},
+		"window": {
+			"main": "Ventana",
+			"newTab": "Nueva pestaña",
+			"newWindow": "Nueva ventana"
 		},
 		"help": {
 			"main": "Ayuda",

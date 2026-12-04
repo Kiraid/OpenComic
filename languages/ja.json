@@ -173,6 +173,8 @@
 			"marginHorizontal": "左右の余白",
 			"marginVertical": "上下の余白",
 			"differentMarginInHorizontals": "横向き画像には別の余白を適用",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "左右の余白を広げる",
 			"decreaseHorizontalMargin": "左右の余白を狭める",
 			"doublePage": "見開き表示",
@@ -340,7 +342,11 @@
 		"general": "一般",
 		"reading": {
 			"main": "読書設定",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "左右・上下の余白の最大値",
+			"maxPercentageMargin": "",
 			"globalZoom": "画像ごとではなく全体的なズームを使用（縦スクロール）",
 			"globalZoomSlide": "画像ごとではなく全体的なズームを使用（スライド表示）",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "マウスホイールでページめくり（Ctrlキーを押しながらでズーム）",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "サムネイルを無効化（ファイル名を表示）",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "ズーム時のマウスホイール感度",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "ファイルやフォルダーを開く際、フルパスを表示",
 			"showLibraryPath": "ヘッダーのパスにライブラリ/お気に入り/ラベル等を表示",
 			"showFileExtension": "ファイル一覧に拡張子を表示",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "ファイルを新しいタブで開く（OpenComic 外から開いたファイルにのみ適用）",
 			"openFilesInNewWindow": "ファイルを新しいウィンドウで開く（OpenComic 外から開いたファイルにのみ適用）",
 			"recentlyOpenedItems": "最近開いたファイルの保存数",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "元のサイズ",
 			"zoomIn": "ズーム イン",
 			"zoomOut": "ズーム アウト",
-			"zoomUp": "上にズーム",
-			"zoomDown": "下にズーム",
-			"zoomLeft": "左にズーム",
-			"zoomRight": "右にズーム",
+			"zoomUp": "表示を上に移動",
+			"zoomDown": "表示を下に移動",
+			"zoomLeft": "表示を左に移動",
+			"zoomRight": "表示を右に移動",
+			"zoomToTop": "ページの先頭に移動",
+			"zoomToBottom": "ページの末尾に移動",
 			"toggleFullScreen": "全画面"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "再読み込み",
 			"forceReload": "強制再読み込み",
 			"toggleDevTools": "開発者ツールを切り替え"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "ヘルプ",

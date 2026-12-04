@@ -173,6 +173,8 @@
 			"marginHorizontal": "Marge horitzontal",
 			"marginVertical": "Marge vertical",
 			"differentMarginInHorizontals": "Diferent en les horitzontals",
+			"differentGapInDoublePages": "Diferent espai en pàgines dobles",
+			"doublePageGap": "Espai entre pàgines dobles",
 			"increaseHorizontalMargin": "Augmentar el marge horitzontal",
 			"decreaseHorizontalMargin": "Disminuir el marge horitzontal",
 			"doublePage": "Doble pàgina",
@@ -340,7 +342,11 @@
 		"general": "General",
 		"reading": {
 			"main": "Preferències de lectura",
+			"usePercentageMargin": "Usar marge basat en percentatge",
+			"alignToPageBounds": "Alinear als límits de la pàgina",
+			"alignToPageBoundsDescription": "Alinear als límits de la pàgina en lloc dels marges en la lectura vertical i en fer zoom",
 			"maxMargin": "Marge horitzontal i vertical màxim",
+			"maxPercentageMargin": "Limitar el marge a aquest percentatge de la vista",
 			"globalZoom": "Zoom global en comptes d'imatge a imatge (Lectura vertical)",
 			"globalZoomSlide": "Zoom global en comptes d'imatge a imatge (Lectura horitzontal)",
 			"startWithPrevZoom": "Començar la lectura amb el nivell de zoom anterior",
@@ -351,8 +357,9 @@
 			"turnPagesWithMouseWheel": "Passar pàgines amb la roda del ratolí (Zoom només amb la tecla Ctrl pressionada)",
 			"autodetectWebtoon": "Autodetectar webtoon",
 			"disableThumbnails": "Desactivar miniaturés (Mostrar els noms dels arxius)",
+			"sensitivityInZoom": "Sensibilitat en fer zoom",
 			"mouseWheelSensitivityInZoom": "Sensibilitat de la roda del ratolí en fer zoom",
-			"zoomMoveStep": "Velocitat de desplaçament amb zoom",
+			"zoomMoveStep": "Distància de desplaçament amb zoom",
 			"scrollMovePercent": "Percentatge de desplaçament (Mode Webtoon)",
 			"scrollMovePercentInVerticalMode": "Usar desplaçament basat en percentatge en el mode de lectura vertical",
 			"rotateHorizontalsAnticlockwise": "Al rotar imatges horitzontals fer-ho en sentit antihorari",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Mostrar la ruta completa a l'obrir un arxiu o carpeta",
 			"showLibraryPath": "Mostra la biblioteca, favorits, etiquetes, etc a la ruta de la capçalera",
 			"showFileExtension": "Mostrar l'extensió de l'arxiu a la llista d'arxius",
+			"switchToNewTab": "Quan s'obri una nova pestanya, canviar-hi immediatament",
 			"openFilesInNewTab": "Obrir arxius en una nova pestanya (Només s'aplica a arxius oberts des de fora d'OpenComic)",
 			"openFilesInNewWindow": "Obrir arxius en una nova finestra (Només s'aplica a arxius oberts des de fora d'OpenComic)",
 			"recentlyOpenedItems": "Nombre d'elements a guardar a Obert recentment",
@@ -525,7 +533,10 @@
 				"goTo7": "Anar a la pestanya 7",
 				"goTo8": "Anar a la pestanya 8",
 				"goTo9": "Anar a la pestanya 9",
-				"goToLast": "Anar a l'última pestanya"
+				"goToLast": "Anar a l'última pestanya",
+				"new": "Obrir nova pestanya",
+				"close": "Tancar la pestanya actual",
+				"reopenClosed": "Reobrir la pestanya tancada"
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Mida original",
 			"zoomIn": "Ampliar zoom",
 			"zoomOut": "Reduir zoom",
-			"zoomUp": "Zoom cap amunt",
-			"zoomDown": "Zoom cap avall",
-			"zoomLeft": "Zoom cap a l'esquerra",
-			"zoomRight": "Zoom cap a la dreta",
+			"zoomUp": "Desplaça cap amunt",
+			"zoomDown": "Desplaça cap avall",
+			"zoomLeft": "Desplaça cap a l'esquerra",
+			"zoomRight": "Desplaça cap a la dreta",
+			"zoomToTop": "Desplaça fins a dalt de la pàgina",
+			"zoomToBottom": "Desplaça fins a baix de la pàgina",
 			"toggleFullScreen": "Pantalla completa"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Recarregar",
 			"forceReload": "Recarregar de manera forçada",
 			"toggleDevTools": "Eines per a desenvolupadors"
+		},
+		"window": {
+			"main": "Finestra",
+			"newTab": "Nova pestanya",
+			"newWindow": "Nova finestra"
 		},
 		"help": {
 			"main": "Ajuda",

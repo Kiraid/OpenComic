@@ -173,6 +173,8 @@
 			"marginHorizontal": "Lề ngang",
 			"marginVertical": "Lề dọc",
 			"differentMarginInHorizontals": "Khác cho trang dài",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Hiển thị hai trang",
@@ -340,7 +342,11 @@
 		"general": "Chung",
 		"reading": {
 			"main": "Tùy chọn đọc",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Lề dọc và ngang tối đa",
+			"maxPercentageMargin": "",
 			"globalZoom": "Thu phóng chung thay cho từng ảnh một (Trình đọc dọc)",
 			"globalZoomSlide": "Thu phóng chung thay cho từng ảnh một (Trình đọc ngang)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Hiển thị đường dẫn đầy đủ khi mở tệp tin hoặc thư mục",
 			"showLibraryPath": "",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Độ lớn mặc định",
 			"zoomIn": "Phóng to",
 			"zoomOut": "Thu nhỏ",
-			"zoomUp": "",
-			"zoomDown": "",
-			"zoomLeft": "",
-			"zoomRight": "",
+			"zoomUp": "Cuộn lên",
+			"zoomDown": "Cuộn xuống",
+			"zoomLeft": "Cuộn sang trái",
+			"zoomRight": "Cuộn sang phải",
+			"zoomToTop": "Cuộn đến đầu trang",
+			"zoomToBottom": "Cuộn đến cuối trang",
 			"toggleFullScreen": "Toàn màn hình"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Tải lại",
 			"forceReload": "Buộc tải lại",
 			"toggleDevTools": "Bật DevTools"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Trợ giúp",

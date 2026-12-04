@@ -1,10 +1,7 @@
 import p from 'path';
 import fs from 'fs';
 import download from '../download.mjs';
-import sevenBin from '7zip-bin-full';
-import node7z from 'node-7z';
-
-const path7z = sevenBin.path7z;
+import native7z from '../7zip-native.mjs';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const app: any;
@@ -129,7 +126,7 @@ async function install(id: string, update = false)
 
 	try
 	{
-		const zipPath = p.join(downloadPath, `${id}.zip?ts=${Date.now()}`);
+		const zipPath = p.join(downloadPath, `${id}.zip`);
 		const extractPath = p.join(downloadPath);
 
 		console.log(`Downloading theme (${communityTheme.name}) to: ${zipPath}`);
@@ -147,16 +144,23 @@ async function install(id: string, update = false)
 			fs.rmSync(p.resolve(extractPath, file), {recursive: true, force: true});
 		*/
 
-		await download(`https://opencomic.app/themes/${id}.zip`, zipPath, 'Downloading theme...');
+		await download(`https://opencomic.app/themes/${id}.zip?ts=${Date.now()}`, zipPath, 'Downloading theme...');
 
-		await new Promise((resolve, reject) => {
-			const extract = node7z.extractFull(zipPath, extractPath, {
-				$bin: path7z,
-			});
+		const {Archive} = await native7z;
+		const archive = await Archive.open(zipPath);
 
-			extract.on('end', resolve);
-			extract.on('error', reject);
-		});
+		try
+		{
+			await archive.extractToFolder(extractPath, {overwrite: true});
+		}
+		catch (error)
+		{
+			console.error(error);
+		}
+		finally
+		{
+			await archive.close();
+		}
 
 		fs.rmSync(zipPath, {force: true});
 

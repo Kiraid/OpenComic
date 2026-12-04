@@ -173,6 +173,8 @@
 			"marginHorizontal": "Margem horizontal",
 			"marginVertical": "Margem vertical",
 			"differentMarginInHorizontals": "Diferente em horizontais",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Página dupla",
@@ -340,7 +342,11 @@
 		"general": "Em geral",
 		"reading": {
 			"main": "Preferências de leitura",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Margem máxima horizontal e vertical",
+			"maxPercentageMargin": "",
 			"globalZoom": "Zoom global ao invés de imagem por imagem (Rolar)",
 			"globalZoomSlide": "Zoom global ao invés de imagem por imagem (Deslizar)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Vire páginas com a roda do mouse (Zoom apenas com a tecla Ctrl pressionada)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Mostra o caminho completo quando estiver abrindo um arquivo ou pasta",
 			"showLibraryPath": "Mostra biblioteca, etiquetas, etc no caminho do cabeçalho",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "Número de itens para salvar em Abertos recentemente",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Tamanho original",
 			"zoomIn": "Aumentar zoom",
 			"zoomOut": "Reduzir zoom",
-			"zoomUp": "Zoom para cima",
-			"zoomDown": "Zoom para baixo",
-			"zoomLeft": "Zoom para esquerda",
-			"zoomRight": "Zoom para direita",
+			"zoomUp": "Deslocar para cima",
+			"zoomDown": "Deslocar para baixo",
+			"zoomLeft": "Deslocar para a esquerda",
+			"zoomRight": "Deslocar para a direita",
+			"zoomToTop": "Deslocar até o topo da página",
+			"zoomToBottom": "Deslocar até o final da página",
 			"toggleFullScreen": "Tela cheia"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Recarregar",
 			"forceReload": "Forçar recarregar",
 			"toggleDevTools": "Ativar Ferramentas de Desenvolvimento"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Ajuda",

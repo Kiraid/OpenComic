@@ -1,5 +1,6 @@
-const macros = require(p.join(appDir, '.dist/settings/macros.mjs')).default;
-const readAlong = require(p.join(appDir, '.dist/settings/read-along.mjs')).default;
+const macros = require(p.join(appDir, '.dist/settings/macros.mjs')).default,
+	search = require(p.join(appDir, '.dist/settings/search.mjs')).default,
+	readAlong = require(p.join(appDir, '.dist/settings/read-along.mjs')).default;
 
 function start()
 {
@@ -315,7 +316,7 @@ function updateMasterFolders()
 	list.innerHTML = template.load('settings.content.right.master.folders.list.html');
 }
 
-function getServerInputValues()
+async function getServerInputValues()
 {
 	let name = document.querySelector('.input-name').value;
 	let path = document.querySelector('.input-path').value;
@@ -329,7 +330,7 @@ function getServerInputValues()
 		name: name,
 		path: path,
 		user: user,
-		pass: storage.safe.encrypt(pass),
+		pass: await storage.safe.encrypt(pass),
 		domain: domain,
 		showOnLibrary: showOnLibrary,
 		filesInSubfolders: filesInSubfolders,
@@ -347,11 +348,11 @@ function serverValidateData(server)
 	return (name && path) ? true : false;
 }
 
-function addServer(save = false)
+async function addServer(save = false)
 {
 	if(save)
 	{		
-		let server = getServerInputValues();
+		let server = await getServerInputValues();
 		if(!serverValidateData(server)) return;
 
 		let servers = storage.get('servers');
@@ -419,11 +420,11 @@ function addServer(save = false)
 	}
 }
 
-function editServer(key, save = false)
+async function editServer(key, save = false)
 {
 	if(save)
 	{
-		let server = getServerInputValues();
+		let server = await getServerInputValues();
 		if(!serverValidateData(server)) return;
 
 		let servers = storage.get('servers');
@@ -470,7 +471,7 @@ function editServer(key, save = false)
 	{
 		let servers = storage.get('servers');
 		handlebarsContext.server = servers[key];
-		handlebarsContext.server.pass = storage.safe.decrypt(servers[key].pass);
+		handlebarsContext.server.pass = await storage.safe.decrypt(servers[key].pass);
 
 		events.dialog({
 			header: language.settings.servers.main,
@@ -538,6 +539,8 @@ function validRegex(pattern)
 	}
 	catch(error)
 	{
+		console.error(error);
+
 		events.snackbar({
 			key: 'invalidRegex',
 			text: language.settings.navigation.ignoreFilesRegex.invalidRegex,
@@ -1632,6 +1635,12 @@ function set(key, value, save = true)
 			dom.queryAll('.settings-check-prereleases, .settings-check-nightly-releases').class(!value, 'disable-pointer');
 
 			break;
+
+		case 'readingUsePercentageMargin':
+
+			dom.queryAll('.settings-max-margin, .settings-max-percentage-margin').class(!!value, 'disable-pointer');
+
+			break;
 	}
 
 	if(save)
@@ -1785,4 +1794,5 @@ module.exports = {
 	getCacheFolder,
 	macros,
 	readAlong,
+	search,
 };

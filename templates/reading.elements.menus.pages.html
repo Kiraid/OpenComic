@@ -86,7 +86,7 @@
 			<div class="reading-ebook-options{{#if _config.readingExtractDocumentImages}} disable-pointer{{/if}}">
 
 				<div class="menu-simple-text gamepad-item">
-					{{language.reading.pages.integrated}}
+					<span>{{language.reading.pages.integrated}}</span>
 					<div class="switch{{#if _config.readingEbook.integrated}} a{{/if}}" on="reading.ebook.change('integrated', true, true)" off="reading.ebook.change('integrated', false, true)">
 						<div></div>
 						<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -121,7 +121,7 @@
 				</div>
 
 				<div class="menu-simple-text reading-negative gamepad-item">
-					{{language.reading.pages.negative}}
+					<span>{{language.reading.pages.negative}}</span>
 					<div class="switch{{#if _config.readingFilters.negative}} a{{/if}}" on="reading.filters.change('negative', true, true)" off="reading.filters.change('negative', false, true)">
 						<div></div>
 						<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -131,14 +131,14 @@
 				<div class="menu-simple-separator-min"></div>
 
 				<div class="menu-simple-text reading-extract-document-images gamepad-item">
-					{{language.reading.pages.forceLeftToRight}}
+					<span>{{language.reading.pages.forceLeftToRight}}</span>
 					<div class="switch{{#if _config.readingEbook.forceLeftToRight}} a{{/if}}" on="reading.ebook.change('forceLeftToRight', true, true)" off="reading.ebook.change('forceLeftToRight', false, true)">
 						<div></div>
 						<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 					</div>
 				</div>
 
-				<div class="menu-simple-text reading-chips reading-text-align" style="height: 32px; padding-top: 8px; padding-bottom: 0px;">
+				<div class="menu-simple-text reading-chips reading-text-align" style="padding-bottom: 0px;">
 
 					<div class="chip label-large chip-icon-left reading-text-align-left gamepad-item{{#compare _config.readingEbook.textAlign '==' 'left'}} active{{/compare}}" onclick="reading.ebook.textAlign('left');">
 						<div></div><i class="icon-18 material-icon" onclick="">format_align_left</i> {{language.reading.pages.textLeft}}
@@ -158,7 +158,7 @@
 
 				</div>
 
-				<div class="menu-simple-text reading-chips" style="height: 32px; padding-top: 8px; padding-bottom: 16px;">
+				<div class="menu-simple-text reading-chips" style="padding-bottom: 16px;">
 
 					<div class="chip label-large chip-icon-left reading-text-bold gamepad-item{{#compare _config.readingEbook.fontWeight '==' '700'}} active{{/compare}}" onclick="reading.ebook.bold();">
 						<div></div><i class="icon-18 material-icon" onclick="">format_bold</i> {{language.reading.pages.bold}}
@@ -360,7 +360,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-page-sound-effect gamepad-item" style="margin-top: 3px;">
-				{{language.reading.music.pageSoundEffect}}
+				<span>{{language.reading.music.pageSoundEffect}}</span>
 				<div class="switch{{#if _config.readingSoundEffect.page.play}} a{{/if}}" on="reading.music.soundEffect.change('page', 'play', true)" off="reading.music.soundEffect.change('page', 'play', false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -370,14 +370,14 @@
 
 			<div class="menu-simple-separator-min"></div>
 			<div class="menu-simple-text reading-reading-manga gamepad-item{{#if _config.readingWebtoon}}{{#compare _config.readingView '!=' 'panels'}} disable-pointer{{/compare}}{{/if}}">
-				{{language.reading.pages.readingManga}}
+				<span>{{language.reading.pages.readingManga}}</span>
 				<div class="switch{{#if _config.readingManga}} a{{/if}}" on="reading.changePagesView(8, true, false)" off="reading.changePagesView(8, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="menu-simple-text reading-reading-webtoon gamepad-item">
-				{{language.reading.pages.readingWebtoon}}
+				<span>{{language.reading.pages.readingWebtoon}}</span>
 				<div class="switch{{#if _config.readingWebtoon}} a{{/if}}" on="reading.changePagesView(9, true, false)" off="reading.changePagesView(9, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -385,14 +385,14 @@
 			</div>
 			<div class="menu-simple-separator-min"></div>
 			<div class="menu-simple-text reading-double-page gamepad-item{{#if _config.readingWebtoon}} disable-pointer{{/if}}">
-				{{language.reading.pages.doublePage}}
+				<span>{{language.reading.pages.doublePage}}</span>
 				<div class="switch{{#if _config.readingDoublePage}} a{{/if}}" on="reading.changePagesView(6, true, false)" off="reading.changePagesView(6, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="menu-simple-text reading-double-page-shadow gamepad-item{{#unless _config.readingDoublePage}} disable-pointer{{else if _config.readingWebtoon}} disable-pointer{{/unless}}">
-				{{language.reading.doublePage.shadow.main}}
+				<span>{{language.reading.doublePage.shadow.main}}</span>
 				<div class="switch{{#if _config.readingDoublePageShadow.active}} a{{/if}}" on="reading.doublePage.change('active', true);" off="reading.doublePage.change('active', false);">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -400,21 +400,21 @@
 				<i class="material-icon menu-simple-icon" onclick="reading.doublePage.shadowDialog()">settings</i>
 			</div>
 			<div class="menu-simple-text reading-do-not-apply-to-horizontals gamepad-item{{#unless _config.readingDoublePage}} disable-pointer{{else if _config.readingWebtoon}} disable-pointer{{/unless}}">
-				{{language.reading.pages.doNotApplyToHorizontals}}
+				<span>{{language.reading.pages.doNotApplyToHorizontals}}</span>
 				<div class="switch{{#if _config.readingDoNotApplyToHorizontals}} a{{/if}}" on="reading.changePagesView(7, true, false)" off="reading.changePagesView(7, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="menu-simple-text reading-align-with-next-horizontal gamepad-item{{#unless _config.readingDoublePage}} disable-pointer{{else if _config.readingWebtoon}} disable-pointer{{/unless}}">
-				{{language.reading.pages.alignWithNextHorizontal}}
+				<span>{{language.reading.pages.alignWithNextHorizontal}}</span>
 				<div class="switch{{#if _config.readingAlignWithNextHorizontal}} a{{/if}}" on="reading.changePagesView(21, true, false)" off="reading.changePagesView(21, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="menu-simple-text reading-blank-page gamepad-item{{#unless _config.readingDoublePage}} disable-pointer{{else if _config.readingWebtoon}} disable-pointer{{/unless}}">
-				{{language.reading.pages.blankPage}}
+				<span>{{language.reading.pages.blankPage}}</span>
 				<div class="switch{{#if _config.readingBlankPage}} a{{/if}}" on="reading.changePagesView(12, true, false)" off="reading.changePagesView(12, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -429,14 +429,14 @@
 				</div>
 			</div>
 			<div class="menu-simple-text reading-ajust-to-width gamepad-item{{#compare _config.readingView '==' 'slide'}} disable-pointer{{else if _config.readingWebtoon}} disable-pointer{{/compare}}">
-				{{language.reading.pages.adjustToWidth}}
+				<span>{{language.reading.pages.adjustToWidth}}</span>
 				<div class="switch{{#if _config.readingViewAdjustToWidth}} a{{/if}}" on="reading.changePagesView(3, true, false)" off="reading.changePagesView(3, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="menu-simple-text reading-not-enlarge-more-than-original-size gamepad-item">
-				{{language.reading.pages.notEnlargeMoreThanOriginalSize}}
+				<span>{{language.reading.pages.notEnlargeMoreThanOriginalSize}}</span>
 				<div class="switch{{#if _config.readingNotEnlargeMoreThanOriginalSize}} a{{/if}}" on="reading.changePagesView(18, true, false)" off="reading.changePagesView(18, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -444,7 +444,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-force-single-page gamepad-item{{#if _config.readingWebtoon}} disable-pointer{{else compare _config.readingView '!=' 'scroll'}} disable-pointer{{/if}}">
-				{{language.reading.pages.forceSinglePage}}
+				<span>{{language.reading.pages.forceSinglePage}}</span>
 				<div class="switch{{#if _config.readingForceSinglePage}} a{{/if}}" on="reading.changePagesView(20, true, false)" off="reading.changePagesView(20, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -455,7 +455,7 @@
 				<span>{{language.reading.pages.rotate}}</span>
 			</div>
 
-			<div class="menu-simple-text reading-chips reading-rotate" style="height: 32px; padding-top: 8px; padding-bottom: 8px;">
+			<div class="menu-simple-text reading-chips reading-rotate" style="padding-bottom: 8px;">
 
 				<div class="chip label-large chip-icon-left reading-rotate-left gamepad-item{{#compare _config.readingRotate '==' '1'}} active{{/compare}}" onclick="reading.changePagesView(22, 1, false);">
 					<div></div><i class="icon-18 material-icon" onclick="">rotate_90_degrees_ccw</i> {{language.reading.pages.rotateLeft}}
@@ -475,7 +475,7 @@
 				<span>{{language.reading.pages.rotateHorizontals}}</span>
 			</div>
 
-			<div class="menu-simple-text reading-chips reading-rotate-horizontals" style="height: 32px; padding-top: 8px; padding-bottom: 8px;">
+			<div class="menu-simple-text reading-chips reading-rotate-horizontals" style="padding-bottom: 8px;">
 
 				<div class="chip label-large chip-icon-left reading-rotate-left gamepad-item{{#compare _config.readingRotateHorizontals '==' '1'}} active{{/compare}}" onclick="reading.changePagesView(19, 1, false);">
 					<div></div><i class="icon-18 material-icon" onclick="">rotate_90_degrees_ccw</i> {{language.reading.pages.rotateLeft}}
@@ -493,8 +493,10 @@
 
 			<div class="menu-simple-separator-min"></div>
 
+			
+
 			<div class="simple-slider gamepad-item" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingMargin.left}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingMargin.left "0.1"}}</span>%{{else}}<span>{{_config.readingMargin.left}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -503,11 +505,15 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingMargin.left '>' '50'}}2{{else}}{{_config.readingMargin.left}}{{/compare}}" onrange="reading.changePagesView(10, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingMargin.left}}" onrange="reading.changePagesView(10, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 			<div class="simple-slider gamepad-item reading-margin-vertical{{#if _config.readingWebtoon}} disable-pointer{{/if}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)">
-				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingMargin.top}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingMargin.top "0.1"}}</span>%{{else}}<span>{{_config.readingMargin.top}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -516,19 +522,23 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingMargin.top '>' '50'}}2{{else}}{{_config.readingMargin.top}}{{/compare}}" onrange="reading.changePagesView(11, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingMargin.top}}" onrange="reading.changePagesView(11, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 
 			<div class="menu-simple-text gamepad-item">
-				{{language.reading.pages.differentMarginInHorizontals}}
+				<span>{{language.reading.pages.differentMarginInHorizontals}}</span>
 				<div class="switch{{#if _config.readingHorizontalsMarginActive}} a{{/if}}" on="reading.changePagesView(13, true, false)" off="reading.changePagesView(13, false, false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
 				</div>
 			</div>
 			<div class="simple-slider reading-horizontals-margin gamepad-item{{#unless _config.readingHorizontalsMarginActive}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingHorizontalsMargin.left}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingHorizontalsMargin.left "0.1"}}</span>%{{else}}<span>{{_config.readingHorizontalsMargin.left}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -537,12 +547,16 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingHorizontalsMargin.left '>' '50'}}2{{else}}{{_config.readingHorizontalsMargin.left}}{{/compare}}" onrange="reading.changePagesView(14, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingHorizontalsMargin.left}}" onrange="reading.changePagesView(14, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 
 			<!--<div class="simple-slider reading-horizontals-margin gamepad-item{{#unless _config.readingHorizontalsMarginActive}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)">
-				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">remove_circle</i><span>{{_config.readingHorizontalsMargin.top}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">remove_circle</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingHorizontalsMargin.top "0.1"}}</span>%{{else}}<span>{{_config.readingHorizontalsMargin.top}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -551,9 +565,38 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingHorizontalsMargin.top '>' '50'}}2{{else}}{{_config.readingHorizontalsMargin.top}}{{/compare}}" onrange="reading.changePagesView(15, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingHorizontalsMargin.top}}" onrange="reading.changePagesView(15, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>-->
+
+			<div class="menu-simple-text gamepad-item reading-double-page-gap-switch{{#unless _config.readingDoublePage}} disable-pointer{{/unless}}">
+				<span>{{language.reading.pages.differentGapInDoublePages}}</span>
+				<div class="switch {{#if _config.readingDoublePageGapActive}} a{{/if}}" on="reading.changePagesView(24, true, false)" off="reading.changePagesView(24, false, false)">
+					<div></div>
+					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
+				</div>
+			</div>
+			<div class="simple-slider reading-double-page-gap gamepad-item{{#unless _config.readingDoublePageGapActive}} disable-pointer{{else unless _config.readingDoublePage}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
+				<div class="simple-slider-text">{{language.reading.pages.doublePageGap}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingDoublePageGap "0.1"}}</span>%{{else}}<span>{{_config.readingDoublePageGap}}</span>px{{/if}}</div></div>
+				<div class="range">
+					<div class="range-position">
+						<span class="range-line" style="width: 100%"></span>
+						<span class="range-steps"></span>
+						<div>
+							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
+						</div>
+					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingDoublePageGap '>' '50'}}2{{else}}{{_config.readingDoublePageGap}}{{/compare}}" onrange="reading.changePagesView(25, \{{value}}, \{{toEnd}})">
+					{{else}}
+					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingDoublePageGap}}" onrange="reading.changePagesView(25, \{{value}}, \{{toEnd}})">
+					{{/if}}
+				</div>
+			</div>
 
 			<div class="menu-simple-separator-min"></div>
 
@@ -675,7 +718,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-invert gamepad-item">
-				{{language.reading.pages.invert}}
+				<span>{{language.reading.pages.invert}}</span>
 				<div class="switch{{#if _config.readingFilters.invert}} a{{/if}}" on="reading.filters.change('invert', true, true)" off="reading.filters.change('invert', false, true)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -683,7 +726,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-negative gamepad-item">
-				{{language.reading.pages.negative}}
+				<span>{{language.reading.pages.negative}}</span>
 				<div class="switch{{#if _config.readingFilters.negative}} a{{/if}}" on="reading.filters.change('negative', true, true)" off="reading.filters.change('negative', false, true)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -694,7 +737,7 @@
 
 
 			<div class="menu-simple-text reading-colorize gamepad-item">
-				{{language.reading.pages.colorize}}
+				<span>{{language.reading.pages.colorize}}</span>
 				<div class="switch{{#if _config.readingFilters.colorize}} a{{/if}}" on="reading.filters.change('colorize', true, true)" off="reading.filters.change('colorize', false, true)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -702,7 +745,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-only-black-and-white gamepad-item{{#unless _config.readingFilters.colorize}} disable-pointer{{/unless}}">
-				{{language.reading.pages.onlyBlackAndWhite}}
+				<span>{{language.reading.pages.onlyBlackAndWhite}}</span>
 				<div class="switch{{#if _config.readingFilters.onlyBlackAndWhite}} a{{/if}}" on="reading.filters.change('onlyBlackAndWhite', true, true)" off="reading.filters.change('onlyBlackAndWhite', false, true)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -764,7 +807,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-ai-artifact-removal-active gamepad-item">
-				{{language.reading.pages.aiArtifactRemoval}}
+				<span>{{language.reading.pages.aiArtifactRemoval}}</span>
 				<div class="switch{{#if _config.readingAi.artifactRemoval.active}} a{{/if}}" on="reading.ai.change('artifactRemoval', 'active', true)" off="reading.ai.change('artifactRemoval', 'active', false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -794,7 +837,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-ai-descreen-active gamepad-item">
-				{{language.reading.pages.aiDescreen}}
+				<span>{{language.reading.pages.aiDescreen}}</span>
 				<div class="switch{{#if _config.readingAi.descreen.active}} a{{/if}}" on="reading.ai.change('descreen', 'active', true)" off="reading.ai.change('descreen', 'active', false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -816,7 +859,7 @@
 
 
 				<div class="menu-simple-text gamepad-item">
-					{{language.reading.pages.aiKeepBigHalftone}}
+					<span>{{language.reading.pages.aiKeepBigHalftone}}</span>
 					<div class="switch{{#if _config.readingAi.descreen.keepBigHalftone}} a{{/if}}" on="reading.ai.change('descreen', 'keepBigHalftone', true)" off="reading.ai.change('descreen', 'keepBigHalftone', false)">
 						<div></div>
 						<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -849,7 +892,7 @@
 			</div>
 
 			<div class="menu-simple-text reading-ai-upscale-active gamepad-item">
-				{{language.reading.pages.aiUpscale}}
+				<span>{{language.reading.pages.aiUpscale}}</span>
 				<div class="switch{{#if _config.readingAi.upscale.active}} a{{/if}}" on="reading.ai.change('upscale', 'active', true)" off="reading.ai.change('upscale', 'active', false)">
 					<div></div>
 					<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>
@@ -870,7 +913,7 @@
 				</div>
 
 				<div class="simple-slider reading-ai-upscale-max-megapixels gamepad-item" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-					<div class="simple-slider-text">{{language.reading.pages.maxMegapixels}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="1" style="right: 80px;">undo</i><span>{{normalizeNumber _config.readingAi.upscale.maxMegapixels "0.1"}}</span>mpx</div></div>
+					<div class="simple-slider-text">{{language.reading.pages.maxMegapixels}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="2" style="right: 80px;">undo</i><span>{{normalizeNumber _config.readingAi.upscale.maxMegapixels "0.1"}}</span>mpx</div></div>
 					<div class="range">
 						<div class="range-position">
 							<span class="range-line" style="width: 100%"></span>
@@ -879,12 +922,12 @@
 								<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 							</div>
 						</div>
-						<input type="range" max="6" min="0.2" step="0.1" value="{{_config.readingAi.upscale.maxMegapixels}}" onrange="reading.ai.change('upscale', 'maxMegapixels', \{{value}}, \{{toEnd}})">
+						<input type="range" max="50" min="0.2" step="0.1" value="{{_config.readingAi.upscale.maxMegapixels}}" onrange="reading.ai.change('upscale', 'maxMegapixels', \{{value}}, \{{toEnd}})">
 					</div>
 				</div>
 
 				<div class="menu-simple-text gamepad-item">
-					{{language.reading.pages.autoScale}}
+					<span>{{language.reading.pages.autoScale}}</span>
 					<div class="switch{{#if _config.readingAi.upscale.autoScale}} a{{/if}}" on="reading.ai.change('upscale', 'autoScale', true)" off="reading.ai.change('upscale', 'autoScale', false)">
 						<div></div>
 						<svg viewBox="0 0 52 32"><path d="M 8,0 C 3.58,0 0,3.58 0,8 0,12.42 3.58,16 8,16 8,16 8,16 8,16 12.42,16 16,12.42 16,8 16,3.58 12.42,0 8,0 8,0 8,0 8,0 Z"></path></svg>

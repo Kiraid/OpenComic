@@ -3,6 +3,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const packageJson = require('../package.json');
+const appImageOffset = require('./appimage-offset.js');
 
 const architecture = process.argv[2] || 'x64';
 const architectureSettings = {
@@ -34,14 +35,16 @@ try
 		throw new Error(`AppImage not found: ${appImagePath}`);
 	}
 
-	childProcess.execFileSync(appImagePath, ['--appimage-extract'], {
-		cwd: temporaryDirectory,
-		stdio: 'inherit'
-	});
-
 	const appDir = path.join(temporaryDirectory, 'squashfs-root');
 	const temporaryAppImagePath = path.join(temporaryDirectory, appImageName);
 	const appimagetool = process.env.APPIMAGETOOL || 'appimagetool';
+
+	const offset = appImageOffset(appImagePath);
+
+	childProcess.execFileSync('unsquashfs', ['-d', appDir, '-o', String(offset), appImagePath], {
+		cwd: temporaryDirectory,
+		stdio: 'inherit'
+	});
 
 	childProcess.execFileSync(appimagetool, ['-u', updateInformation, appDir, temporaryAppImagePath], {
 		cwd: temporaryDirectory,
@@ -54,6 +57,7 @@ try
 	});
 
 	const temporaryZsyncPath = `${temporaryAppImagePath}.zsync`;
+
 	if(!fs.existsSync(temporaryZsyncPath))
 	{
 		throw new Error('No .zsync file was generated; make sure zsyncmake is installed and available on PATH.');

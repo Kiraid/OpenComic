@@ -173,6 +173,8 @@
 			"marginHorizontal": "Horizontaler Rand",
 			"marginVertical": "Vertikale Rand",
 			"differentMarginInHorizontals": "Unterschiedlich bei Horizontalen",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "Horizontalen Rand vergrößern",
 			"decreaseHorizontalMargin": "Horizontalen Rand verkleinern",
 			"doublePage": "Doppelseite",
@@ -340,7 +342,11 @@
 		"general": "Allgemein",
 		"reading": {
 			"main": "Lesepräferenzen",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maximaler horizontaler und vertikaler Rand",
+			"maxPercentageMargin": "",
 			"globalZoom": "Globaler Zoom statt Bild für Bild (Vertikales Lesen)",
 			"globalZoomSlide": "Globaler Zoom statt Bild für Bild (Slide-Lesen)",
 			"startWithPrevZoom": "",
@@ -351,8 +357,9 @@
 			"turnPagesWithMouseWheel": "Seiten mit dem Mausrad umblättern (Zoom nur bei gedrückter Strg-Taste)",
 			"autodetectWebtoon": "Webtoon automatisch erkennen",
 			"disableThumbnails": "Miniaturansichten deaktivieren (zeige Dateinamen)",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "Mausrad-Empfindlichkeit beim Zoomen",
-			"zoomMoveStep": "Zoom-Geschwindigkeit",
+			"zoomMoveStep": "Verschiebungsdistanz beim Zoomen",
 			"scrollMovePercent": "",
 			"scrollMovePercentInVerticalMode": "",
 			"rotateHorizontalsAnticlockwise": "Beim Drehen horizontaler Bilder gegen den Uhrzeigersinn drehen",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Vollständigen Pfad beim Öffnen einer Datei oder eines Ordners anzeigen",
 			"showLibraryPath": "Bibliothek, Favoriten, Labels usw. im Kopfzeilenpfad anzeigen",
 			"showFileExtension": "Zeige Datei-Endung in Datei-Liste",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "Öffne Dateien in neuem Tab (Beim Öffnen von Dateien außerhalb von OpenComic)",
 			"openFilesInNewWindow": "Öffne Dateien in neuem Fenster (Beim Öffnen von Dateien außerhalb von OpenComic)",
 			"recentlyOpenedItems": "Anzahl der in 'Kürzlich geöffnet' zu speichernden Elemente",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Originalgröße",
 			"zoomIn": "Reinzoomen",
 			"zoomOut": "Rauszoomen",
-			"zoomUp": "Nach oben zoomen",
-			"zoomDown": "Nach unten zoomen",
-			"zoomLeft": "Nach links zoomen",
-			"zoomRight": "Nach rechts zoomen",
+			"zoomUp": "Ansicht nach oben verschieben",
+			"zoomDown": "Ansicht nach unten verschieben",
+			"zoomLeft": "Ansicht nach links verschieben",
+			"zoomRight": "Ansicht nach rechts verschieben",
+			"zoomToTop": "Ansicht zum Seitenanfang verschieben",
+			"zoomToBottom": "Ansicht zum Seitenende verschieben",
 			"toggleFullScreen": "Vollbildschirm"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Neu laden",
 			"forceReload": "Neu laden erzwingen",
 			"toggleDevTools": "DevTools umschalten"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Hilfe",

@@ -173,6 +173,8 @@
 			"marginHorizontal": "Vízszintes margó",
 			"marginVertical": "Függőlges margó",
 			"differentMarginInHorizontals": "",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Kétoldalas elrendezés",
@@ -340,7 +342,11 @@
 		"general": "",
 		"reading": {
 			"main": "",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "",
+			"maxPercentageMargin": "",
 			"globalZoom": "",
 			"globalZoomSlide": "",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "",
 			"showLibraryPath": "",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "",
 			"zoomIn": "Nagyítás",
 			"zoomOut": "Kicsinyítés",
-			"zoomUp": "",
-			"zoomDown": "",
-			"zoomLeft": "",
-			"zoomRight": "",
+			"zoomUp": "Nézet mozgatása felfelé",
+			"zoomDown": "Nézet mozgatása lefelé",
+			"zoomLeft": "Nézet mozgatása balra",
+			"zoomRight": "Nézet mozgatása jobbra",
+			"zoomToTop": "Ugrás az oldal tetejére",
+			"zoomToBottom": "Ugrás az oldal aljára",
 			"toggleFullScreen": "Teljes képernyő"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Frissítés",
 			"forceReload": "Kényszerített frissítés",
 			"toggleDevTools": "Fejlesztői eszközök megnyitása"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Súgó",

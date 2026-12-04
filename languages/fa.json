@@ -173,6 +173,8 @@
 			"marginHorizontal": "حاشیه افقی",
 			"marginVertical": "حاشیه عمودی",
 			"differentMarginInHorizontals": "حاشیه متفاوت در افقی‌ها",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "افزایش حاشیه افقی",
 			"decreaseHorizontalMargin": "کاهش حاشیه افقی",
 			"doublePage": "دوصفحه‌ای",
@@ -340,7 +342,11 @@
 		"general": "عمومی",
 		"reading": {
 			"main": "تنظیمات مطالعه",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "حداکثر حاشیه افقی و عمودی",
+			"maxPercentageMargin": "",
 			"globalZoom": "بزرگ‌نمایی سراسری (مطالعه عمودی)",
 			"globalZoomSlide": "بزرگ‌نمایی سراسری (حالت اسلاید)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "ورق‌زدن با چرخ ماوس (بزرگ‌نمایی فقط با Ctrl)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "حساسیت چرخ ماوس در بزرگ‌نمایی",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "نمایش مسیر کامل هنگام باز کردن فایل یا پوشه",
 			"showLibraryPath": "نمایش کتابخانه، علاقه‌مندی‌ها، برچسب‌ها و… در مسیر بالای صفحه",
 			"showFileExtension": "نمایش پسوند فایل در فهرست",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "باز کردن فایل‌ها در زبانه جدید (فقط فایل‌های خارج از برنامه)",
 			"openFilesInNewWindow": "باز کردن فایل‌ها در پنجره جدید (فقط فایل‌های خارج از برنامه)",
 			"recentlyOpenedItems": "تعداد موارد ذخیره‌شده در اخیراً بازشده",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "اندازه اصلی",
 			"zoomIn": "بزرگ کردن",
 			"zoomOut": "کوچک کردن",
-			"zoomUp": "جابجایی به بالا",
-			"zoomDown": "جابجایی به پایین",
-			"zoomLeft": "جابجایی به چپ",
-			"zoomRight": "جابجایی به راست",
+			"zoomUp": "جابجایی نما به بالا",
+			"zoomDown": "جابجایی نما به پایین",
+			"zoomLeft": "جابجایی نما به چپ",
+			"zoomRight": "جابجایی نما به راست",
+			"zoomToTop": "جابجایی نما به بالای صفحه",
+			"zoomToBottom": "جابجایی نما به پایین صفحه",
 			"toggleFullScreen": "تمام‌صفحه"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "بارگذاری دوباره",
 			"forceReload": "بارگذاری اجباری",
 			"toggleDevTools": "نمایش ابزار توسعه"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Help",

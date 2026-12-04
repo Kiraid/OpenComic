@@ -109,6 +109,7 @@ const electron = require('electron'),
 	os = require('os'),
 	crypto = require('crypto'),
 	p = require('path'),
+	nodeUrl = require('node:url'),
 	isEqual = require('node:util').isDeepStrictEqual,
 	shortWindowsPath = require('short-windows-path'),
 	$ = require('jquery');
@@ -120,29 +121,33 @@ require('jquery-bez');
 
 
 // Open file and open url logic
-var toOpenFile = toOpenFile || false, windowHasLoaded = false;
+var toOpenFile = toOpenFile || false, toOpenFileMainPath = toOpenFileMainPath || false, windowHasLoaded = false;
 
-function handleOpenFile(path) {
+function handleOpenFile(path, mainPath = '') {
 
 	if(!storage.syncWindows.firstWindow)
 		return;
 
 	if(config.openFilesInNewTab)
 	{
-		openPathInNewTab(path, path);
+		openPathInNewTab(path, mainPath || path);
 		return;
 	}
 	else if(config.openFilesInNewWindow)
 	{
-		openPathInNewWindow(path);
+		openPathInNewWindow(path, mainPath || '');
 		return;
 	}
 
 	if(windowHasLoaded)
-		openComic(path, true);
+	{
+		openComic(path, true, mainPath || false);
+	}
 	else
+	{
 		toOpenFile = path;
-
+		if(mainPath) toOpenFileMainPath = mainPath;
+	}
 }
 
 electronRemote.app.on('open-url', function(event, url) {
@@ -178,26 +183,26 @@ electronRemote.app.on('second-instance', function(event, argv) {
 		return;
 	}
 
+	// Get path from command line arguments
 	for(let i = 1; i < len; i++)
 	{
 		const arg = argv[i];
 
 		if(arg && !['--no-sandbox', 'scripts/main.js', '.dist/main.js', '.'].includes(arg) && !/^--/.test(arg) && !/app\.asar/i.test(arg) && fs.existsSync(arg))
 		{
-			if(config.openFilesInNewTab)
-			{
-				openPathInNewTab(arg, arg);
-				return;
-			}
-			else if(config.openFilesInNewWindow)
-			{
-				openPathInNewWindow(arg);
-				return;
-			}
-
-			openComic(arg, true);
+			handleOpenFile(arg);
 			return;
 		}
+	}
+
+	// Get path from --path argument
+	const path = getArgValue(argv, '--path', false);
+
+	if(path && fs.existsSync(path))
+	{
+		const mainPath = getArgValue(argv, '--main-path', false);
+		handleOpenFile(path, mainPath || '');
+		return;
 	}
 
 	openEmptyNewWindow();
@@ -308,7 +313,9 @@ const app = require(p.join(appDir, '.dist/app.js')),
 	checkReleases = require(p.join(appDir, '.dist/check-releases.js')),
 	shortcuts = require(p.join(appDir, '.dist/shortcuts.js')),
 	tracking = require(p.join(appDir, '.dist/tracking.js')),
-	trackingSites = require(p.join(appDir, '.dist/tracking/tracking-sites.js'));
+	trackingSites = require(p.join(appDir, '.dist/tracking/tracking-sites.js')),
+	languageTerms = require(p.join(appDir, '.dist/language-terms.mjs')).default;
+
 
 var tempFolder = settings.getTmpFolder();
 var macosMAS = false;
@@ -376,7 +383,7 @@ function getArgValue(argv, flag, defaultValue = null)
 {
 	const arg = argv.find(a => a.startsWith(flag+'='));
 	if(!arg) return defaultValue;
-	return arg.split('=')[1];
+	return arg.slice(flag.length + 1);
 }
 
 let initHistory = false;
@@ -439,7 +446,7 @@ async function startApp()
 	const args = [...process.argv, ...electronRemote.process.argv];
 
 	emptyNewWindow = args.includes('--empty-new-window');
-	let toOpenFileMainPath = getArgValue(args, '--main-path', false);
+	toOpenFileMainPath = toOpenFileMainPath || getArgValue(args, '--main-path', false);
 	toOpenFile = toOpenFile || getArgValue(args, '--path', false);
 
 	const initHistoryArg = getArgValue(args, '--init-history', false);
@@ -472,9 +479,8 @@ async function startApp()
 	}
 	else if(toOpenFile && fs.existsSync(toOpenFile))
 	{
-		tabs.start(false, !toOpenFileMainPath);
-
-		openComic(toOpenFile, false, toOpenFileMainPath);
+		tabs.start(false, config.openFilesInNewTab);
+		openComic(toOpenFile, false, toOpenFileMainPath || false);
 	}
 	else
 	{
@@ -586,6 +592,7 @@ async function startApp()
 	});
 
 	windowHasLoaded = true;
+	fileManager.onAppInitialized();
 
 }
 
@@ -708,7 +715,7 @@ async function loadShoSho()
 
 	importPromises.ShoSho = new Promise(async function(resolve){
 
-		ShoSho = await import(asarToAsarUnpacked(p.join(appDir, 'node_modules/shosho/dist/index.js')));
+		ShoSho = await import(nodeUrl.pathToFileURL(asarToAsarUnpacked(p.join(appDir, 'node_modules/shosho/dist/index.js'))).href);
 		ShoSho = ShoSho.default;
 
 		resolve();
@@ -729,7 +736,7 @@ async function loadPdfjs()
 
 	importPromises.unpdf = new Promise(async function(resolve){
 
-		unpdf = await import(asarToAsarUnpacked(p.join(appDir, 'node_modules/pdfjs-dist/build/pdf.mjs')));
+		unpdf = await import(nodeUrl.pathToFileURL(asarToAsarUnpacked(p.join(appDir, 'node_modules/pdfjs-dist/build/pdf.mjs'))).href);
 		unpdf.GlobalWorkerOptions.workerSrc = asarToAsarUnpacked(p.join(appDir, 'node_modules/pdfjs-dist/build/pdf.worker.mjs'));
 
 		resolve();
@@ -751,7 +758,7 @@ async function loadPdfjsDecoders()
 
 	importPromises.pdfjsDecoders = new Promise(async function(resolve){
 
-		pdfjsDecoders = await import(asarToAsarUnpacked(p.join(__dirname, '..', 'node_modules/pdfjs-dist/image_decoders/pdf.image_decoders.mjs')));
+		pdfjsDecoders = await import(nodeUrl.pathToFileURL(asarToAsarUnpacked(p.join(__dirname, '..', 'node_modules/pdfjs-dist/image_decoders/pdf.image_decoders.mjs'))).href);
 
 		pdfjsDecoders.JpxImage.setOptions({
 			useWasm: true,
@@ -778,7 +785,7 @@ async function loadFoliateJs()
 
 	importPromises.foliateJs = new Promise(async function(resolve){
 
-		foliateJs.opds = await import(asarToAsarUnpacked(p.join(__dirname, '..', 'node_modules/foliate-js/opds.js')));
+		foliateJs.opds = await import(nodeUrl.pathToFileURL(asarToAsarUnpacked(p.join(__dirname, '..', 'node_modules/foliate-js/opds.js'))).href);
 
 		resolve();
 
@@ -791,7 +798,7 @@ async function loadFoliateJs()
 
 async function loadWebdav()
 {
-	let webdav = await import(asarToAsarUnpacked(p.join(appDir, 'node_modules/webdav/dist/web/index.js')));
+	let webdav = await import(nodeUrl.pathToFileURL(asarToAsarUnpacked(p.join(appDir, 'node_modules/webdav/dist/web/index.js'))).href);
 	return webdav;
 }
 
@@ -908,6 +915,8 @@ function sha1(string)
 function loadLanguage(lan = false)
 {
 	language = JSON.parse(readFileApp('./languages/es.json'));
+	language.terms = languageTerms;
+
 	loadLanguageMD(language, JSON.parse(readFileApp('./languages/en.json')));
 
 	handlebarsContext.language = language;
@@ -1019,6 +1028,45 @@ function generateAppMenu(force = false)
 
 		const recentWindows = storage.get('recentWindows') || [];
 
+		const createRecentWindowsMenu = function() {
+			return {
+				label: language.menu.file.recentWindows,
+				submenu: recentWindows.map(function(window) {
+
+					const activeTab = window.list.find(tab => tab.active);
+					const title = activeTab ? activeTab.title : 'Untitled';
+					const maxLength = 50;
+
+					const segments = [...new Intl.Segmenter(undefined, {
+						granularity: 'grapheme',
+					}).segment(title)];
+
+					const label = segments.length > maxLength ? segments.slice(0, maxLength - 1).map(segment => segment.segment).join('') + '...' : title;
+
+					const date = new Date(window.date).toLocaleString(undefined, {
+						day: '2-digit',
+						month: '2-digit',
+						year: '2-digit',
+						hour: '2-digit',
+						minute: '2-digit',
+					});
+
+					const sublabel = `${hb.compile(language.menu.file.tabsNum)({num: window.list.length})} · ${date}`;
+
+					return {
+						label: label,
+						sublabel: sublabel,
+						click: function() {
+							restoreWindow(window.id);
+						},
+						enabled: true,
+					};
+
+				}),
+				enabled: recentWindows.length > 0
+			};
+		};
+	
 		var menuTemplate = [
 			{
 				label: language.menu.file.main,
@@ -1028,42 +1076,7 @@ function generateAppMenu(force = false)
 					{label: language.menu.file.addFile, click: function(){addComic()}},
 					{label: language.menu.file.addFolder, click: function(){addComic(true)}},
 					{type: 'separator'},
-					{
-						label: language.menu.file.recentWindows,
-						submenu: recentWindows.map(function(window) {
-
-							const activeTab = window.list.find(tab => tab.active);
-							const title = activeTab ? activeTab.title : 'Untitled';
-							const maxLength = 50;
-
-							const segments = [...new Intl.Segmenter(undefined, {
-								granularity: 'grapheme',
-							}).segment(title)];
-
-							const label = segments.length > maxLength ? segments.slice(0, maxLength - 1).map(segment => segment.segment).join('') + '...' : title;
-
-							const date = new Date(window.date).toLocaleString(undefined, {
-								day: '2-digit',
-								month: '2-digit',
-								year: '2-digit',
-								hour: '2-digit',
-								minute: '2-digit',
-							});
-
-							const sublabel = `${hb.compile(language.menu.file.tabsNum)({num: window.list.length})} · ${date}`;
-
-							return {
-								label: label,
-								sublabel: sublabel,
-								click: function() {
-									restoreWindow(window.id);
-								},
-								enabled: true,
-							};
-
-						}),
-						enabled: recentWindows.length > 0
-					},
+					createRecentWindowsMenu(),
 					{type: 'separator'},
 					{label: language.global.labels, enabled: currentPath, click: function(){reading.contextMenu.labels()}},
 					{label: pathIsFolder ? language.global.contextMenu.openFolderLocation : language.global.contextMenu.openFileLocation, enabled: currentPath, click: function(){reading.contextMenu.openFileLocation()}},
@@ -1101,6 +1114,15 @@ function generateAppMenu(force = false)
 					{label: language.menu.debug.toggleDevTools, click: function(){electronRemote.getCurrentWindow().webContents.toggleDevTools();}, accelerator: 'CmdOrCtrl+Shift+I'},
 				]
 			},
+			...(process.platform === 'darwin' ? [{role: 'windowMenu'}] :[{
+				label: language.menu.window.main,
+				submenu: [
+					{label: language.menu.window.newTab, click: function(){tabs.new()}},
+					{label: language.menu.window.newWindow, click: function(){openNewWindow();}},
+					{type: 'separator'},
+					createRecentWindowsMenu(),
+				]
+			}]),
 			{
 				label: language.menu.help.main,
 				submenu: [
@@ -1118,6 +1140,61 @@ function generateAppMenu(force = false)
 
 		if(process.platform == 'darwin')
 		{
+			electron.ipcRenderer.send('set-application-menu-template', {
+				menuTemplate: JSON.stringify(menuTemplate),
+				windowMenuLabels: {
+					recentWindows: language.menu.file.recentWindows,
+					newTab: language.menu.window.newTab,
+					newWindow: language.menu.window.newWindow,
+				},
+			});
+
+			const windowMenu = menu.items.find(item => item.role === 'window' || item.role === 'windowmenu');
+
+			if(windowMenu?.submenu)
+			{
+				const index = windowMenu.submenu.items.findIndex(item => item.role === 'front');
+
+				if(index !== -1)
+				{
+					windowMenu.submenu.insert(index, new electronRemote.MenuItem({
+						label: language.menu.window.newTab,
+						click: function() {
+
+							const numWindows = electronRemote.BrowserWindow.getAllWindows().length;
+
+							if(numWindows === 0)
+								openNewWindow();
+							else
+								tabs.new()
+						}
+					}));
+
+					windowMenu.submenu.insert(index + 1, new electronRemote.MenuItem({
+						label: language.menu.window.newWindow,
+						click: function() {
+
+							const numWindows = electronRemote.BrowserWindow.getAllWindows().length;
+
+							if(numWindows === 0)
+								openNewWindow();
+							else
+								openEmptyNewWindow();
+						}
+					}));
+
+					windowMenu.submenu.insert(index + 2, new electronRemote.MenuItem({
+						type: 'separator'
+					}));
+
+					windowMenu.submenu.insert(index + 3, new electronRemote.MenuItem(createRecentWindowsMenu()));
+
+					windowMenu.submenu.insert(index + 4, new electronRemote.MenuItem({
+						type: 'separator'
+					}));
+				}
+			}
+
 			electronRemote.Menu.setApplicationMenu(menu);
 		}
 		else
@@ -1153,7 +1230,7 @@ function showAboutWindow()
 		'electron',
 		'sharp',
 		'pdfjs-dist',
-		'7zip-bin-full',
+		'7zip-native',
 	];
 
 	const allDependencies = {

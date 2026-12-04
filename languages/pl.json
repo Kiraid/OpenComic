@@ -173,6 +173,8 @@
 			"marginHorizontal": "Margines poziomy",
 			"marginVertical": "Margines pionowy",
 			"differentMarginInHorizontals": "Inny dla obrazów poziomych",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Podwójna strona",
@@ -340,7 +342,11 @@
 		"general": "Ogólne",
 		"reading": {
 			"main": "Preferencje czytania",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maksymalny margines poziomy i pionowy",
+			"maxPercentageMargin": "",
 			"globalZoom": "Globalne powiększenie zamiast obrazu po obrazie (czytanie pionowe)",
 			"globalZoomSlide": "Globalne powiększenie zamiast obrazu po obrazie (czytnik slajdów)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Przewracaj strony kółkiem myszy (powiększanie tylko z wciśniętym klawiszem Ctrl)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "Czułość kółka myszy podczas powiększania",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Pokazuj pełną ścieżkę przy otwieraniu pliku lub folderu",
 			"showLibraryPath": "Pokazuj w nagłówku ścieżkę biblioteki, ulubionych, etykiet itp.",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "Liczba elementów do zapisania w „Ostatnio otwartych”",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Oryginalny rozmiar",
 			"zoomIn": "Powiększ",
 			"zoomOut": "Pomniejsz",
-			"zoomUp": "Powiększ w górę",
-			"zoomDown": "Powiększ w dół",
-			"zoomLeft": "Powiększ w lewo",
-			"zoomRight": "Powiększ w prawo",
+			"zoomUp": "Przesuń widok w górę",
+			"zoomDown": "Przesuń widok w dół",
+			"zoomLeft": "Przesuń widok w lewo",
+			"zoomRight": "Przesuń widok w prawo",
+			"zoomToTop": "Przesuń widok na górę strony",
+			"zoomToBottom": "Przesuń widok na dół strony",
 			"toggleFullScreen": "Tryb pełnoekranowy"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Odśwież",
 			"forceReload": "Wymuś odświeżenie",
 			"toggleDevTools": "Przełącz narzędzia deweloperskie"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Pomoc",

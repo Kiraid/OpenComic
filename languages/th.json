@@ -173,6 +173,8 @@
 			"marginHorizontal": "ขอบแนวนอน",
 			"marginVertical": "ขอบแนวตั้ง",
 			"differentMarginInHorizontals": "ต่างจากแนวนอน",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "หน้าคู่",
@@ -340,7 +342,11 @@
 		"general": "ทั่วไป",
 		"reading": {
 			"main": "กำหนดค่าการอ่าน",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "ขยายระยะขอบแนวนอนแนวตั้งให้สุด",
+			"maxPercentageMargin": "",
 			"globalZoom": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแนวตั้ง)",
 			"globalZoomSlide": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแบบเลื่อน)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "พลิกหน้าด้วยล้อเลื่อนเม้าส์ (ซูมเมื่อกด Ctrl ค้างไว้เท่านั้น)",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "ความไวของล้อเม้าส์ขณะซูม",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "แสดงที่ตั้งแบบเต็มเมื่อเปิดไฟล์หรือโฟลเดอร์",
 			"showLibraryPath": "แสดงเส้นทางห้องสมุด เรื่องที่ชอบ ป้ายกำกับ และอื่น ๆ บนส่วนหัว",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "จำนวนรายการที่จัดเก็บในรายการที่เปิดล่าสุด",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "ขนาดเดิม",
 			"zoomIn": "ซูมเข้า",
 			"zoomOut": "ซูมออก",
-			"zoomUp": "ซูมขึ้น",
-			"zoomDown": "ซูมลง",
-			"zoomLeft": "ซูมซ้าย",
-			"zoomRight": "ซูมขวา",
+			"zoomUp": "เลื่อนมุมมองขึ้น",
+			"zoomDown": "เลื่อนมุมมองลง",
+			"zoomLeft": "เลื่อนมุมมองไปทางซ้าย",
+			"zoomRight": "เลื่อนมุมมองไปทางขวา",
+			"zoomToTop": "เลื่อนไปด้านบนสุดของหน้า",
+			"zoomToBottom": "เลื่อนไปด้านล่างสุดของหน้า",
 			"toggleFullScreen": "เต็มจอ"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "รีโหลด",
 			"forceReload": "บังคับรีโหลด",
 			"toggleDevTools": "เครื่องมือนักพัฒนา"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "ช่วยเหลือ",

@@ -173,6 +173,8 @@
 			"marginHorizontal": "Horizontal margin",
 			"marginVertical": "Vertical margin",
 			"differentMarginInHorizontals": "Different in horizontals",
+			"differentGapInDoublePages": "Different gap in double pages",
+			"doublePageGap": "Double page gap",
 			"increaseHorizontalMargin": "Increase horizontal margin",
 			"decreaseHorizontalMargin": "Decrease horizontal margin",
 			"doublePage": "Double page",
@@ -346,7 +348,11 @@
 		"general": "General",
 		"reading": {
 			"main": "Reading preferences",
+			"usePercentageMargin": "Use percentage-based margin",
+			"alignToPageBounds": "Align to page boundaries",
+			"alignToPageBoundsDescription": "Align to page boundaries instead of margins in vertical reading and when zooming",
 			"maxMargin": "Maximum horizontal and vertical margin",
+			"maxPercentageMargin": "Limit margin to this percentage of the view",
 			"globalZoom": "Global zoom instead of image by image (Vertical reading)",
 			"globalZoomSlide": "Global zoom instead of image by image (Slide reading)",
 			"startWithPrevZoom": "Start reading at the previous zoom level",
@@ -357,8 +363,9 @@
 			"turnPagesWithMouseWheel": "Turn pages with mouse wheel (Zoom only with Ctrl key pressed)",
 			"autodetectWebtoon": "Auto-detect webtoon",
 			"disableThumbnails": "Disable thumbnails (Show filenames)",
+			"sensitivityInZoom": "Sensitivity when zooming",
 			"mouseWheelSensitivityInZoom": "Mouse wheel sensitivity when zooming",
-			"zoomMoveStep": "Zoom move speed",
+			"zoomMoveStep": "Zoom panning distance",
 			"scrollMovePercent": "Scroll movement percentage (Webtoon mode)",
 			"scrollMovePercentInVerticalMode": "Use percentage-based scrolling in vertical reading mode",
 			"rotateHorizontalsAnticlockwise": "When rotating horizontal images, do so counterclockwise",
@@ -432,6 +439,7 @@
 			"showFullPathOpened": "Show full path when opening a file or folder",
 			"showLibraryPath": "Show library, favorites, labels, etc in header path",
 			"showFileExtension": "Show file extension in file list",
+			"switchToNewTab": "When a new tab is opened, switch to it immediately",
 			"openFilesInNewTab": "Open files in a new tab (Applies only to files opened from outside OpenComic)",
 			"openFilesInNewWindow": "Open files in a new window (Applies only to files opened from outside OpenComic)",
 			"recentlyOpenedItems": "Number of items to save in Recently opened",
@@ -534,7 +542,10 @@
 				"goTo7": "Go to tab 7",
 				"goTo8": "Go to tab 8",
 				"goTo9": "Go to tab 9",
-				"goToLast": "Go to last tab"
+				"goToLast": "Go to last tab",
+				"new": "Open new tab",
+				"close": "Close current tab",
+				"reopenClosed": "Reopen closed tab"
 			}
 		},
 		"tapZones": {
@@ -607,10 +618,12 @@
 			"originalSize": "Original size",
 			"zoomIn": "Zoom in",
 			"zoomOut": "Zoom out",
-			"zoomUp": "Zoom up",
-			"zoomDown": "Zoom down",
-			"zoomLeft": "Zoom left",
-			"zoomRight": "Zoom right",
+			"zoomUp": "Pan up",
+			"zoomDown": "Pan down",
+			"zoomLeft": "Pan left",
+			"zoomRight": "Pan right",
+			"zoomToTop": "Pan to the top of the page",
+			"zoomToBottom": "Pan to the bottom of the page",
 			"toggleFullScreen": "Full screen"
 		},
 		"goto": {
@@ -621,6 +634,11 @@
 			"reload": "Reload",
 			"forceReload": "Force reload",
 			"toggleDevTools": "Toggle DevTools"
+		},
+		"window": {
+			"main": "Window",
+			"newTab": "New tab",
+			"newWindow": "New window"
 		},
 		"help": {
 			"main": "Help",

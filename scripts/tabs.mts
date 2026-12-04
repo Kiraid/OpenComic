@@ -76,7 +76,7 @@ function add(tab: Partial<Tab>, isComic: boolean = false, animation: boolean = t
 	const icon = materialIcon && !isComic ? materialIcon.innerHTML : (isComic ? 'auto_stories' : 'book'/* 'indeterminate_question_box' */);
 
 	const activeTab = getActive();
-	const parents = getTabParentsIds(activeTab, true);
+	const parents = tab.parents ?? getTabParentsIds(activeTab, true);
 
 	const _tab: Partial<Tab> = {
 		id: id,
@@ -94,7 +94,7 @@ function add(tab: Partial<Tab>, isComic: boolean = false, animation: boolean = t
 		restored: !animation,
 	};
 
-	const insertAfterTab = activeTab ? lastChildTab(activeTab.id, true) : false;
+	const insertAfterTab = tab.parents?.length && tab.parents[0] !== -1 ? get(parents[0]) : (activeTab ? lastChildTab(activeTab.id, true) : false);
 
 	if(insertAfterTab && !newTab)
 	{
@@ -255,10 +255,15 @@ function openPath(path: string, mainPath: string)
 
 	const compressed = fileManager.isCompressed(path);
 
-	return add({
+	const id = add({
 		title: dom.metadataPathName({path: path, name: file, compressed}),
 		data: {history, scrollTop: 0},
 	});
+
+	if(config.switchToNewTab)
+		_switch(id);
+
+	return id;
 }
 
 function openTab(title: string, icon: string, historyList: HistoryItem[], newTab: boolean = false)
@@ -273,11 +278,16 @@ function openTab(title: string, icon: string, historyList: HistoryItem[], newTab
 	history.forwardHistory = [];
 	history.history = [...history.history, ...historyList];
 
-	return add({
+	const id = add({
 		title,
 		icon,
 		data: {history, scrollTop: 0},
 	}, false, true, newTab);
+
+	if(config.switchToNewTab)
+		_switch(id);
+
+	return id;
 }
 
 function updateData(id: number, tab: Partial<Tab>, retrieveData: boolean = true): void
@@ -347,11 +357,11 @@ async function _switch(id: number): Promise<void>
 	if(tab.element.classList.contains('dragging'))
 		return;
 
-	lastUsedTabs.push(id);
-	lastUsedTabs = lastUsedTabs.slice(-20);
-
 	const activeTab = getActive();
 	if(activeTab && activeTab.id === id) return;
+
+	lastUsedTabs.push(id);
+	lastUsedTabs = lastUsedTabs.slice(-20);
 
 	if(activeTab)
 		updateData(activeTab.id, {active: false});
@@ -470,8 +480,17 @@ function findSiblingTab(currentTab: Tab, tabIndex: number): Tab | void
 	}
 }
 
-async function close(id: number, force: boolean = false, animation: boolean = true): Promise<void>
+const closedTabs: Tab[] = [];
+
+async function close(id: number | null = null, force: boolean = false, animation: boolean = true): Promise<void>
 {
+	if(id === null)
+	{
+		const activeTab = getActive();
+		if(!activeTab) return;
+		id = activeTab.id;
+	}
+
 	const tabIndex = tabs.findIndex(t => t.id === id);
 	if(tabIndex === -1) return;
 	const tab = tabs[tabIndex];
@@ -516,6 +535,18 @@ async function close(id: number, force: boolean = false, animation: boolean = tr
 	setTabPositions();
 	if(isLastTab) setTabWidth(true);
 
+	closedTabs.push(tab);
+
+}
+
+function reopenClosed(): void
+{
+	const tab = closedTabs.pop();
+	if(!tab) return;
+
+	const id = add(tab);
+	update();
+	_switch(id);
 }
 
 function middleClickOpen(event: MouseEvent, path: string, mainPath: string): void
@@ -799,6 +830,7 @@ export default {
 	middleClickOpen,
 	middleClickClose,
 	close,
+	reopenClosed,
 	mouseLeave,
 	get tabWidth() {return currentTabWidth},
 	get activeTab(): Tab | undefined {return getActive()},

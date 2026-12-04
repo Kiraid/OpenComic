@@ -173,6 +173,8 @@
 			"marginHorizontal": "Margine orizzontale",
 			"marginVertical": "Margine verticale",
 			"differentMarginInHorizontals": "Differente in orizzontale",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Doppia pagina",
@@ -340,7 +342,11 @@
 		"general": "Generali",
 		"reading": {
 			"main": "Impostazioni lettura",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Margine massimo orizzontale e verticale",
+			"maxPercentageMargin": "",
 			"globalZoom": "Zoom globale invece che immagine per immagine (Scorrimento)",
 			"globalZoomSlide": "Zoom globale invece che immagine per immagine (Slide)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "Gira pagina con la rotella del mouse",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Mostra percorso intero quando apri un file o una cartella",
 			"showLibraryPath": "Mostra percorso libreria nella barra superiore",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "Numero di elementi da salvare negli Aggiunti di recente",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Allarga",
 			"zoomIn": "Zoom avanti",
 			"zoomOut": "Zoom indietro",
-			"zoomUp": "Zoom sopra",
-			"zoomDown": "Zoom sotto",
-			"zoomLeft": "Zoom a sinistra",
-			"zoomRight": "Zoom a destra",
+			"zoomUp": "Sposta la visuale verso l’alto",
+			"zoomDown": "Sposta la visuale verso il basso",
+			"zoomLeft": "Sposta la visuale verso sinistra",
+			"zoomRight": "Sposta la visuale verso destra",
+			"zoomToTop": "Sposta la visuale all’inizio della pagina",
+			"zoomToBottom": "Sposta la visuale alla fine della pagina",
 			"toggleFullScreen": "A schermo intero"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Ricarica",
 			"forceReload": "Forza ricarica",
 			"toggleDevTools": "Strumenti per gli sviluppatori"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Aiuto",

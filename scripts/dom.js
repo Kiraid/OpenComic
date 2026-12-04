@@ -52,8 +52,8 @@ function orderBy(a, b, mode, key = false, key2 = false)
 		}
 		case 'numeric': {
 
-			const matchA = aValue.match(/([0-9]+)/g) || [];
-			const matchB = bValue.match(/([0-9]+)/g) || [];
+			const matchA = aValue.match(/(\d+)/g) || [];
+			const matchB = bValue.match(/(\d+)/g) || [];
 
 			const lenA = matchA.length;
 			const lenB = matchB.length;
@@ -259,7 +259,8 @@ async function readFilesIndexPage(path, mainPath, fromGoBack, notAutomaticBrowsi
 		return {
 			path: path,
 			mainPath: mainPath,
-			files: []
+			error: error,
+			files: [],
 		};
 	}
 
@@ -1177,16 +1178,20 @@ async function loadIndexPage(animation = true, path = false, content = false, ke
 
 		if(ST === false)
 		{
-			contentRightScroll.html(indexData.html);
+			if(!files.error)
+				contentRightScroll.html(indexData.html);
 		}
 		else
 		{
 			clearTimeout(ST);
 
-			if(!template._contentLeft().querySelector('.menu-list'))
-				dom.loadIndexContentLeft(animation);
-			
-			template.changeContentRight(indexData.html, animation, keepScroll);
+			if(!files.error)
+			{
+				if(!template._contentLeft().querySelector('.menu-list'))
+					dom.loadIndexContentLeft(animation);
+				
+				template.changeContentRight(indexData.html, animation, keepScroll);
+			}
 		}
 
 		if(keepScroll > 1)
@@ -1862,6 +1867,11 @@ function goStartPath()
 		loadIndexPage(true, false);
 }
 
+function removePageParam(path)
+{
+	return path.replace(/\?page=[0-9]+$/, '');
+}
+
 var barBackStatus = false;
 
 // This needs to be improved more, if is from fromNextAndPrev, consider changing the previous route/path
@@ -1891,7 +1901,7 @@ function indexPathControl(path = false, mainPath = false, isComic = false, fromN
 			{
 				history.update(page);
 			}
-			else if(!current || current.path !== path || current.mainPath !== mainPath || current.isComic !== isComic)
+			else if(!current || removePageParam(current.path || '') !== removePageParam(path) || current.mainPath !== mainPath || current.isComic !== isComic)
 			{
 				if(!history.fromGoForwards())
 					history.cleanForwards();
@@ -2107,6 +2117,19 @@ function selectMenuItem(page)
 
 	page = contentLeft.querySelector('.menu-item-'+page);
 	if(page) page.classList.add('active');
+}
+
+const nonReadingAndBrowsePages = new Set(['language', 'themes', 'settings']);
+
+function currentPageIs(page)
+{
+	if(page === 'reading')
+		return onReading;
+
+	if(page === 'browse')
+		return !onReading && !nonReadingAndBrowsePages.has(currentSelectMenuItem);
+
+	return currentSelectMenuItem === page;
 }
 
 var addComicButtonsST = false, addComicButtonsActive = false;
@@ -3023,7 +3046,7 @@ async function openComic(animation = true, path = true, mainPath = true, end = f
 	onReading = _onReading = true;
 
 	// Remove page param in epub files
-	path = path.replace(/\?page=\d+/, '');
+	path = removePageParam(path);
 
 	setCurrentPathScrollTop(path);
 
@@ -3131,6 +3154,15 @@ async function openComic(animation = true, path = true, mainPath = true, end = f
 
 	if(!fromGoBack)
 		indexPathControl(imagePath, mainPath, true, fromNextAndPrev);
+
+	if(isEbook && readingProgress?.ebook)
+	{
+		const readingProgressBookPath = fileManager.lastCompressedFile(readingProgress.path);
+		const imageBookPath = fileManager.lastCompressedFile(imagePath);
+
+		if(readingProgressBookPath && imageBookPath && p.normalize(readingProgressBookPath) === p.normalize(imageBookPath))
+			reading.setNextOpenChapterProgress(readingProgress.chapterIndex, readingProgress.chapterProgress);
+	}
 
 	readingActive = true;
 
@@ -3300,6 +3332,8 @@ module.exports = {
 	loadThemePage: loadThemePage,
 	changeLanguage: changeLanguage,
 	selectMenuItem: selectMenuItem,
+	get currentSelectMenuItem() {return currentSelectMenuItem},
+	currentPageIs: currentPageIs,
 	floatingActionButton: floatingActionButton,
 	setCurrentPageVars: setCurrentPageVars,
 	changeView: changeView,
@@ -3333,6 +3367,7 @@ module.exports = {
 	_getFolderThumbnails: _getFolderThumbnails,
 	translatePageName: translatePageName,
 	metadataPathName: metadataPathName,
+	removePageParam: removePageParam,
 	setWindowTitle: setWindowTitle,
 	fromLibrary: fromLibrary,
 	continueReadingError: continueReadingError,

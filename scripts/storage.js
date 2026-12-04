@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 177; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 184; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -65,6 +65,8 @@ const readingPagesConfig = {
 		left: 16,
 		right: 16
 	},
+	readingDoublePageGapActive: true,
+	readingDoublePageGap: 16,
 	readingImageClip: {
 		top: 0,
 		bottom: 0,
@@ -136,14 +138,14 @@ const readingPagesConfig = {
 		},
 		descreen: {
 			active: false,
-			model: 'opencomic-ai-descreen-hard-fast-v3-256',
+			model: 'opencomic-ai-descreen-hard-fast-v4-preview',
 			keepBigHalftone: true,
 			minSize: 3,
 		},
 		upscale: {
 			active: false,
 			model: 'opencomic-ai-upscale-fast-v3',
-			maxMegapixels: 1.5,
+			maxMegapixels: 2,
 			scale: 4,
 			noise: 0,
 			autoScale: true,
@@ -259,11 +261,18 @@ const storageDefault = {
 		readingShowBarsDelay: 0.5,
 		readingShowBarsOnClick: false,
 		readingShowPageNumberFullScreen: false,
+		readingAlignToPageBounds: false,
+		readingUsePercentageMargin: false,
 		readingMaxMargin: 800,
+		readingMaxPercentageMargin: 50,
 		readingGlobalZoom: true,
 		readingGlobalZoomSlide: true,
 		readingMoveZoomWithMouse: false,
-		readingPrevZoom: 2,
+		readingPrevZoom: {
+			scale: 2,
+			tranX: 0,
+			tranY: 0,
+		},
 		readingStartPrevZoom: 1,
 		readingStartWithPrevZoom: false,
 		readingResetZoomButtonToPrevZoom: false,
@@ -293,6 +302,7 @@ const storageDefault = {
 		gamepadSensitivity: 5,
 		gamepadDeadZone: 0.1,
 		disableGamepadInput: false,
+		sensitivityInZoom: 10,
 		mouseWheelSensitivityInZoom: 10,
 		zoomMoveStep: 200,
 		scrollMovePercent: 40,
@@ -308,6 +318,7 @@ const storageDefault = {
 		saveImageToFolder: false,
 		downloadOpdsFolder: relative.path(p.join(getDocumentsPath(), 'OPDS')),
 		downloadOpdsToFolder: false,
+		switchToNewTab: false,
 		openFilesInNewTab: true,
 		openFilesInNewWindow: false,
 		startInFullScreen: false,
@@ -403,9 +414,14 @@ const storageDefault = {
 			progress: 0,
 		},
 	}],
-	recentlySearched: [
-		'',
-	],
+	recentlySearched: {
+		browse: [
+			'',
+		],
+		settings: [
+			'',
+		]
+	},
 	masterFolders: [
 		'',
 	],
@@ -980,7 +996,7 @@ async function start(callback)
 	if(!setup && _changes != changes)
 	{
 		const migration = require(p.join(appDir, '.dist/migration.js'));
-		data = migration.start(data);
+		data = await migration.start(data);
 	}
 
 	for(const key of storageKeys)

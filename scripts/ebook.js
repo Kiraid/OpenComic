@@ -804,6 +804,7 @@ var ebook = function(book, config = {}) {
 				max-width: calc(100vw - `+(horizontalMargin * 2)+`px) !important;
 				max-height: calc(100vh - `+(verticalMargin * 2)+`px) !important;
 				width: initial !important;
+				object-fit: contain; /* Avoid stretching images beyond their aspect ratio */
 			}
 
 			body p img {
@@ -975,6 +976,7 @@ var ebook = function(book, config = {}) {
 				page.chapterProgressSize = 1 / len2 * 100;
 				page.chapterProgress = (i2 + 1) / len2 * 100;
 				page.chapterIndex = i;
+				page.regions = this.book.chapters[i].regions;
 				_pages.push(page);
 				index++;
 			}
@@ -1295,18 +1297,19 @@ async function restartRender(index)
 
 } 
 
-async function jobEndedRenderedEbook(event, index, pages)
+async function jobEndedRenderedEbook(event, index, pagesJson)
 {
 	averageJobTimes.push(performance.now() - averageJobTimesStatus[index]);
 
 	renderHasResponded(index);
 
+	const pages = JSON.parse(pagesJson);
 	await renders[index].job.callback(pages);
 	renders[index].job = false;
 	nextJobToRender(index);
 }
 
-async function jobEndedRenderedPage(event, index, pages)
+async function jobEndedRenderedPage(event, index)
 {
 	averageJobTimes.push(performance.now() - averageJobTimesStatus[index]);
 

@@ -173,6 +173,8 @@
 			"marginHorizontal": "Horisontell marginal",
 			"marginVertical": "Vertikal marginal",
 			"differentMarginInHorizontals": "Annan marginal på horisontella sidor",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "Dubbelsidig",
@@ -340,7 +342,11 @@
 		"general": "Allmänt",
 		"reading": {
 			"main": "Läspreferenser",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maximal horisontell och vertikal marginal",
+			"maxPercentageMargin": "",
 			"globalZoom": "Behåll zoomnivån vid sidbyte (vertikal bläddring)",
 			"globalZoomSlide": "Behåll zoomnivån vid sidbyte (horisontell bläddring)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "Visa fullständig filväg när en fil eller mapp öppnas",
 			"showLibraryPath": "",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "Standardstorlek",
 			"zoomIn": "Zooma in",
 			"zoomOut": "Zooma ut",
-			"zoomUp": "",
-			"zoomDown": "",
-			"zoomLeft": "",
-			"zoomRight": "",
+			"zoomUp": "Panorera uppåt",
+			"zoomDown": "Panorera nedåt",
+			"zoomLeft": "Panorera åt vänster",
+			"zoomRight": "Panorera åt höger",
+			"zoomToTop": "Panorera till sidans början",
+			"zoomToBottom": "Panorera till sidans slut",
 			"toggleFullScreen": "Helskärmsläge"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "Ladda om",
 			"forceReload": "Framtvinga omladdning",
 			"toggleDevTools": "Aktivera utvecklarverktyg"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "Hjälp",

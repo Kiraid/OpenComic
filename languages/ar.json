@@ -173,6 +173,8 @@
 			"marginHorizontal": "الحافة الأفقية",
 			"marginVertical": "الحافة العمودية",
 			"differentMarginInHorizontals": "حواف أفقية مختلفة",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "صحفات مزدوجة",
@@ -340,7 +342,11 @@
 		"general": "الإعدادات العامة",
 		"reading": {
 			"main": "إعدادات القراءة",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "الحد الأقصى للحواف الأفقية والعمودية",
+			"maxPercentageMargin": "",
 			"globalZoom": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة العمودي)",
 			"globalZoomSlide": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة الأفقي)",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "حساسية عجلة الماوس عند التكبير",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "عرض المسار كاملاً عند فتح ملف أو مجلد",
 			"showLibraryPath": "أظهر المكتبة، المفضلة، التصنيفات، إلخ في المسار العلوي",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "عدد العناصر المحفوظة في قائمة (المفتوح مؤخراً)",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -598,10 +609,12 @@
 			"originalSize": "الحجم الأصلي",
 			"zoomIn": "تكبير",
 			"zoomOut": "تصغير",
-			"zoomUp": "تكبير لأعلى",
-			"zoomDown": "تكبير لأسفل",
-			"zoomLeft": "تكبير لليسار",
-			"zoomRight": "تكبير لليمين",
+			"zoomUp": "تحريك العرض إلى أعلى",
+			"zoomDown": "تحريك العرض إلى أسفل",
+			"zoomLeft": "تحريك العرض إلى اليسار",
+			"zoomRight": "تحريك العرض إلى اليمين",
+			"zoomToTop": "تحريك العرض إلى أعلى الصفحة",
+			"zoomToBottom": "تحريك العرض إلى أسفل الصفحة",
 			"toggleFullScreen": "التبديل إلى وضع كامل الشاشة"
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "إعادة التحميل",
 			"forceReload": "إعادة التحميل الإجباري",
 			"toggleDevTools": "التبديل إلى أدوات المطور"
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "المساعدة",

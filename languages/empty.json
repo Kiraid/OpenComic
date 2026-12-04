@@ -173,6 +173,8 @@
 			"marginHorizontal": "",
 			"marginVertical": "",
 			"differentMarginInHorizontals": "",
+			"differentGapInDoublePages": "",
+			"doublePageGap": "",
 			"increaseHorizontalMargin": "",
 			"decreaseHorizontalMargin": "",
 			"doublePage": "",
@@ -340,7 +342,11 @@
 		"general": "",
 		"reading": {
 			"main": "",
+			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "",
+			"maxPercentageMargin": "",
 			"globalZoom": "",
 			"globalZoomSlide": "",
 			"startWithPrevZoom": "",
@@ -351,6 +357,7 @@
 			"turnPagesWithMouseWheel": "",
 			"autodetectWebtoon": "",
 			"disableThumbnails": "",
+			"sensitivityInZoom": "",
 			"mouseWheelSensitivityInZoom": "",
 			"zoomMoveStep": "",
 			"scrollMovePercent": "",
@@ -426,6 +433,7 @@
 			"showFullPathOpened": "",
 			"showLibraryPath": "",
 			"showFileExtension": "",
+			"switchToNewTab": "",
 			"openFilesInNewTab": "",
 			"openFilesInNewWindow": "",
 			"recentlyOpenedItems": "",
@@ -525,7 +533,10 @@
 				"goTo7": "",
 				"goTo8": "",
 				"goTo9": "",
-				"goToLast": ""
+				"goToLast": "",
+				"new": "",
+				"close": "",
+				"reopenClosed": ""
 			}
 		},
 		"tapZones": {
@@ -602,6 +613,8 @@
 			"zoomDown": "",
 			"zoomLeft": "",
 			"zoomRight": "",
+			"zoomToTop": "",
+			"zoomToBottom": "",
 			"toggleFullScreen": ""
 		},
 		"goto": {
@@ -612,6 +625,11 @@
 			"reload": "",
 			"forceReload": "",
 			"toggleDevTools": ""
+		},
+		"window": {
+			"main": "",
+			"newTab": "",
+			"newWindow": ""
 		},
 		"help": {
 			"main": "",

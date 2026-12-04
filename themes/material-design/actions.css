@@ -929,6 +929,11 @@
 	display: initial;
 }
 
+.menu-simple-supporting-text-switch > span
+{
+	max-width: calc(100% - 80px);
+}
+
 .menu-simple-supporting-text-full > span
 {
 	max-width: initial;
@@ -951,6 +956,11 @@
 .menu-simple-text .switch
 {
 	margin-top: 16px;
+}
+
+.menu-simple-supporting-text .switch
+{
+	margin-top: 0px;
 }
 
 .dialog-text .menu-simple-text
@@ -2905,6 +2915,16 @@ table tbody td.lh0
 	max-width: calc(100% - 84px);
 }
 
+.menu-simple-text.reading-chips
+{
+	min-height: 32px;
+	height: inherit;
+	padding-top: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	margin-bottom: -8px;
+}
+
 .reading-chips .chip
 {
 	float: left;
@@ -3587,4 +3607,20 @@ a > code
 	pointer-events: none;
 	border-radius: 8px;
 	z-index: 1000;
+}
+
+mark
+{
+	background-color: #ffff00;
+	background-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+	border-radius: 2px;
+}
+
+mark.focus
+{
+	background-color: #ff9632;
+	background-color: var(--md-sys-color-tertiary);
+	color: var(--md-sys-color-on-tertiary);
+	border-radius: 2px;
 }
